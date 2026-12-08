@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+media/_set-aside/
+media/*-v1*
+media/*-16x9.png
+media/tour-4-bedroom.mp4

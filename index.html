@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pooja Decor — Premium Wall Panels & Interiors in Belagavi</title>
+<meta name="claude:search" content="A cinematic one-page website for an interior wall-panel studio. A photoreal film of a bungalow plays as you scroll, the front door opens and the camera walks into a living room, where you pick one of four interior styles from hanging panel samples and watch the wall turn over like louvers to the new finish, then take a scroll-driven tour through dining room, kitchen, pooja room and bedroom. Also has a real-time 3D free-look mode, a wall cost estimator, a sample box, a materials gallery, showroom, process steps and an enquiry form that sends to WhatsApp. Like a luxury interiors brand site with a 3D walkthrough.">
+<meta name="description" content="Pooja Decor designs and installs premium WPC, PVC and marble wall panels in Belagavi, Karnataka. Step inside four signature interiors and book a free site visit.">
+<meta property="og:title" content="Pooja Decor — Walls that speak. Spaces that inspire.">
+<meta property="og:description" content="Premium WPC, PVC and marble wall panels, designed and installed in Belagavi.">
+<meta property="og:image" content="assets/showroom-panel-wall.jpg">
+<meta name="theme-color" content="#2A1A12">
+<link rel="icon" href="assets/logo_circle_cream.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Pooja Decor","slogan":"Walls that speak. Spaces that inspire.","address":{"@type":"PostalAddress","addressLocality":"Belagavi","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.instagram.com/poojadecor28/"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="pre" aria-hidden="true">
+  <div class="mk">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" /></svg>
+    <img src="assets/logo_mark_maroon_transparent.png" alt="">
+  </div>
+  <div class="n"><span id="preN">000</span></div>
+</div>
+
+<header id="nav" class="g">
+  <a class="brand" href="#top" aria-label="Pooja Decor home">
+    <span class="badge"><img src="assets/logo_mark_maroon_transparent.png" alt=""></span>
+    <span><b>Pooja Decor</b><small>Interiors · Styling · Spaces</small></span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a data-i18n="nav.tour" href="#tour">Home tour</a><a data-i18n="nav.styles" href="#rail">Styles</a><a data-i18n="nav.materials" href="#materials">Materials</a><a data-i18n="nav.showroom" href="#showroom">Showroom</a><a data-i18n="nav.contact" href="#enquire">Contact</a>
+    <a class="btn mag" href="#enquire">Book a visit</a>
+  </nav>
+  <div class="tools">
+    <button class="tool" id="boxBtn" type="button" aria-label="Sample box, 0 samples" data-cursor="Open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/></svg><b id="boxN">0</b></button>
+    <button class="tool" id="soundBtn" type="button" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+    <label class="lang"><span class="sr">Language</span><select id="lang"></select></label>
+  </div>
+</header>
+
+<button id="backRail" class="pill" type="button">← Back to the rail</button>
+
+<main id="main">
+<!-- ============ THE BUNGALOW → THE INTERIOR (one 3D scene) ============ -->
+<section id="stage" aria-label="Step inside a Pooja Decor home">
+  <div class="sticky" id="top">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="vignette"></div>
+    <div class="fallback" aria-hidden="true"></div>
+
+    <div class="hcopy g">
+      <h1><span class="ln"><span>Walls that</span></span><span class="ln"><span>speak.</span></span><span class="ln it"><span><em>Spaces that inspire.</em></span></span></h1>
+      <p class="sub">Premium WPC, PVC and marble wall panels, designed and installed by Pooja Decor, Belagavi.</p>
+    </div>
+    <div class="photo" id="photo"><img id="pImg" alt="" decoding="async"></div>
+    <div class="cue"><span data-i18n="cue">Scroll to step inside</span><i></i></div>
+    <button class="skipIntro" id="skipIntro" type="button">Skip the intro</button>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <!-- interior UI, appears once you are inside -->
+    <div class="inUI" id="inUI">
+      <div class="icopy g">
+        <p class="eyebrow" id="sEyebrow">Style 01 — Walnut Warmth</p>
+        <h2 id="sHead"><span class="ln"><span>Warmth you can</span></span> <span class="ln"><span><em>touch.</em></span></span></h2>
+        <p class="desc" id="sDesc"></p>
+        <div class="counter"><button class="arr" id="prev" aria-label="Previous style">←</button><span id="sCount">01 / 04</span><button class="arr" id="next" aria-label="Next style">→</button></div>
+        <div class="viewTools">
+          <div class="dayEve" id="dayEve" role="group" aria-label="Lighting" hidden><button type="button" aria-pressed="true" data-l="day">☼ Day</button><button type="button" aria-pressed="false" data-l="evening">◐ Evening</button></div>
+          <button class="btn ghost small" id="baBtn" type="button" hidden>See it before / after</button>
+          <button class="btn ghost small" id="freeBtn" type="button" aria-pressed="false" hidden data-cursor="3D">Free look in 3D</button>
+        </div>
+      </div>
+
+      <aside class="details" id="details" aria-label="The details">
+        <button class="handle" id="sheetHandle" aria-expanded="false"><span></span>The details</button>
+        <div class="dIn">
+          <p class="eyebrow">The details</p>
+          <h3 id="dName">Walnut Warmth</h3>
+          <dl>
+            <dt>Materials used</dt><dd><ul class="mats" id="dMats"></ul></dd>
+            <dt>Finish</dt><dd id="dFinish"></dd>
+            <dt>Best for</dt><dd id="dBest"></dd>
+            <dt>Properties</dt><dd id="dProps"></dd>
+            <dt>Starting from</dt><dd id="dPrice"></dd>
+          </dl>
+          <div class="chips" id="roomChips" role="group" aria-label="Rooms"></div>
+          <div class="ctas"><a class="btn mag" href="#enquire" id="bookBtn">Book a free site visit</a><a class="btn ghost mag" id="waLook" href="#" target="_blank" rel="noopener">Get this look on WhatsApp</a></div>
+        </div>
+      </aside>
+
+      <div class="hots" id="hots"></div>
+
+      <!-- the hero chooser: panel samples hanging from a brass rod -->
+      <div class="heroRail" id="heroRail" role="tablist" aria-label="Choose an interior style">
+        <div class="rod"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOME TOUR ============ -->
+<section id="tour" aria-label="Full-house tour" hidden tabindex="-1">
+  <div class="tPin" id="tPin">
+    <div class="tView" id="tView">
+      <img id="tImg" alt="" decoding="async">
+      <div class="tShade"></div>
+      <div class="tCard g" id="tCard" aria-live="polite"></div>
+    </div>
+    <div class="tHead g"><p class="eyebrow">Home tour</p><h2>Walk through <em>one home.</em></h2></div>
+    <button class="tPlay" id="tPlay" type="button" aria-pressed="false" aria-label="Play the tour" data-cursor="Play"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <nav class="tStops" id="tStops" aria-label="Tour chapters"></nav>
+    <div class="tBar"><i id="tBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ THE RAIL ============ -->
+<section id="rail" class="dark">
+  <div class="g head">
+    <h2>Pick a mood <em>for your home.</em></h2>
+    <p>Four signature styles. Touch one to step inside it.</p>
+  </div>
+  <div class="railWrap" id="railWrap">
+    <div class="rod"></div>
+    <div class="railTrack" id="railTrack"></div>
+  </div>
+  <div class="g railNav"><button class="arr" id="rPrev" aria-label="Scroll rail left">←</button><button class="arr" id="rNext" aria-label="Scroll rail right">→</button></div>
+</section>
+
+<!-- ============ MATERIALS ============ -->
+<section id="materials" class="g band">
+  <div class="head">
+    <p class="eyebrow">Materials</p>
+    <h2>Every wall, <em>a statement.</em></h2>
+  </div>
+  <div class="chips filters" id="filters" role="group" aria-label="Filter materials"></div>
+  <div class="grid" id="matGrid"></div>
+  <ul class="usp" id="usp"></ul>
+</section>
+
+<!-- ============ ESTIMATOR ============ -->
+<section id="estimate" class="g band">
+  <div class="head"><p class="eyebrow">Wall cost estimator</p><h2>Size up <em>your wall.</em></h2><p class="lede">A quick estimate of area and panels. The exact rate comes after a free site visit.</p></div>
+  <div class="est">
+    <form id="estForm" class="estIn" novalidate>
+      <div class="unit" role="group" aria-label="Units"><button type="button" class="chip" aria-pressed="true" data-u="ft">Feet</button><button type="button" class="chip" aria-pressed="false" data-u="m">Metres</button></div>
+      <div class="row2">
+        <label>Wall width (<span class="u">ft</span>)<input id="eW" inputmode="decimal" value="12"></label>
+        <label>Wall height (<span class="u">ft</span>)<input id="eH" inputmode="decimal" value="9.5"></label>
+      </div>
+      <div class="row2">
+        <label>Number of walls<span class="step"><button type="button" id="eMinus" aria-label="One wall fewer">−</button><input id="eN" inputmode="numeric" value="1" aria-label="Number of walls"><button type="button" id="ePlus" aria-label="One wall more">+</button></span></label>
+        <label>Style<select id="eStyle"></select></label>
+      </div>
+      <fieldset><legend>Add-ons</legend><div class="chips" id="eAdd"></div></fieldset>
+    </form>
+    <div class="estOut" aria-live="polite">
+      <svg id="eSvg" class="wallSvg" viewBox="0 0 400 260" role="img" aria-label="Your wall filling with panels"></svg>
+      <dl class="figs"><div><dt>Wall area</dt><dd id="eArea">—</dd></div><div><dt>Panels needed</dt><dd id="ePanels">—</dd></div><div class="wide"><dt>Estimate</dt><dd id="ePrice">—</dd></div></dl>
+      <p class="fine" id="eFine"></p>
+      <div class="ctas"><a class="btn mag" id="eWa" href="#" target="_blank" rel="noopener">Send this estimate on WhatsApp</a><button class="btn ghost mag" id="eBook" type="button">Book a free site visit</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REAL HOMES ============ -->
+<section id="homes" class="band" hidden>
+  <div class="g head"><p class="eyebrow">Real homes in Belagavi</p><h2>Walls we've <em>already dressed.</em></h2></div>
+  <div class="homesTrack" id="homesTrack"></div>
+</section>
+
+<!-- ============ VISUALISER ============ -->
+<section id="visualise" class="g band">
+  <div class="vis">
+    <div><p class="eyebrow">Visualise it</p><h2>See it on <em>your</em> wall.</h2><p class="lede">Send us a photo of your wall on WhatsApp and our team will reply with a preview of it in any style. Your photo stays in your chat with us; nothing is uploaded to this website.</p></div>
+    <a class="btn mag" id="visBtn" href="#" target="_blank" rel="noopener">Send a photo on WhatsApp</a>
+  </div>
+</section>
+
+<!-- ============ SHOWROOM ============ -->
+<section id="showroom" class="band">
+  <div class="g split">
+    <div class="vid"><video src="assets/showroom-loop.mp4" poster="assets/showroom-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Pooja Decor showroom panel wall"></video></div>
+    <div class="visit">
+      <p class="eyebrow">Showroom</p>
+      <h2>Come feel the panels <em>in person.</em></h2>
+      <p id="addr"></p>
+      <p id="hours"></p>
+      <div class="ctas"><a class="btn mag" id="mapBtn" href="#" target="_blank" rel="noopener">Get directions</a><a class="btn ghost mag" id="igBtn" href="#" target="_blank" rel="noopener">@poojadecor28</a></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div><span>Interiors · Styling · Spaces · </span><span>Interiors · Styling · Spaces · </span></div></div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="pin">
+    <div class="g head"><p class="eyebrow">How it works</p><h2>From first visit <em>to finished wall.</em></h2></div>
+    <ol class="steps" id="steps">
+      <li><span class="n">1</span><h3>Free site visit &amp; measurement</h3><p>We come to your home, measure every wall and listen to how you live.</p></li>
+      <li><span class="n">2</span><h3>Choose your style &amp; materials</h3><p>Touch real samples and pick from the four signature looks, or mix your own.</p><div class="mini" id="miniStyles"></div></li>
+      <li><span class="n">3</span><h3>3D preview &amp; quote</h3><p>See your wall in 3D before a single panel is cut, with a clear per-sq-ft quote.</p></li>
+      <li><span class="n">4</span><h3>Clean, fast installation</h3><p>Dry installation in days, not weeks. No wet work, no mess, no waiting.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="g band" hidden>
+  <div class="head"><p class="eyebrow">Reviews</p><h2>What Belagavi <em>says.</em></h2><p class="stars" id="revAvg"></p></div>
+  <div class="revs" id="revs"></div>
+  <a class="btn ghost" id="revAll" href="#" target="_blank" rel="noopener" hidden>Read all on Google</a>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="g band">
+  <div class="head"><p class="eyebrow">Questions</p><h2>Good to <em>know.</em></h2></div>
+  <div class="faqs" id="faqs"></div>
+</section>
+
+<!-- ============ ENQUIRY ============ -->
+<section id="enquire" class="g band">
+  <div class="head"><p class="eyebrow">Enquire</p><h2>Let's design <em>your</em> walls.</h2></div>
+  <div class="enq">
+    <form id="form" novalidate>
+      <div class="row2">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Phone<span class="ph"><b>+91</b><input name="phone" required inputmode="tel" autocomplete="tel-national" pattern="[0-9 ]{10,12}"></span></label>
+      </div>
+      <div class="row2">
+        <label>City or area<input name="area" autocomplete="address-level2" placeholder="Belagavi"></label>
+        <label>Property type<select name="ptype"><option>Apartment</option><option>Bungalow</option><option>Office</option><option>Shop</option></select></label>
+      </div>
+      <fieldset><legend>Rooms</legend><div class="chips" id="fRooms"></div></fieldset>
+      <div class="row2">
+        <label>Preferred style<select name="style" id="fStyle"></select></label>
+        <label>Approx. wall area (sq ft)<input name="sqft" inputmode="numeric" placeholder="120"></label>
+      </div>
+      <div class="boxLine" id="boxLine" hidden></div>
+      <label>Message<textarea name="msg" rows="3" placeholder="Tell us about the wall you have in mind"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <div class="ctas"><button class="btn mag" type="submit">Book my free site visit</button><a class="btn ghost mag" id="waSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+    </form>
+    <aside class="summary" aria-live="polite">
+      <p class="eyebrow">Your selection</p>
+      <div class="sumImg"><img id="sumImg" alt=""></div>
+      <h3 id="sumName"></h3>
+      <ul id="sumMats"></ul>
+      <div class="chips static" id="sumRooms"></div>
+      <p class="est" id="sumEst"></p>
+    </aside>
+    <div class="thanks" id="thanks" hidden>
+      <div class="miniDoor"><i></i><i></i></div>
+      <h3>Thank you, <em>we'll call you within 24 hours.</em></h3>
+      <p>Your request is saved on this page. To reach us right away, tap “Send on WhatsApp”.</p>
+      <button class="btn ghost" id="again" type="button">Make another enquiry</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="foot">
+  <div class="fCta g">
+    <p class="eyebrow">Free site visit</p>
+    <h2>Let's dress <em>your walls.</em></h2>
+    <div class="ctas"><a class="btn mag" href="#enquire">Book a free site visit</a><a class="btn ghost mag" id="fWaBtn" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  </div>
+  <div class="fGrid g">
+    <div class="fBrand">
+      <a class="fLogo" href="#top" aria-label="Pooja Decor, back to top"><span class="badge"><img src="assets/logo_mark_maroon_transparent.png" alt=""></span><span><b>Pooja Decor</b><small>Interiors · Styling · Spaces</small></span></a>
+      <p class="tag">Walls that speak. <em>Spaces that inspire.</em></p>
+      <p class="fAbout">Premium WPC, PVC and marble wall panels, designed and installed dry in days across Belagavi.</p>
+      <div class="fSocial">
+        <a id="fIg" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" class="f"/></svg></a>
+        <a id="fWaIc" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.6c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.5.8 1.4 1.8 2.7 2.4.3.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.3 0 .2 0 1-.6 1.5-.5.5-1.3.7-2.4.4-1.8-.6-3.5-1.8-4.6-3.4-1-1.5-1.1-2.7-.7-3.6z" class="f"/></svg></a>
+        <a id="fMapIc" href="#" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></a>
+      </div>
+    </div>
+    <nav class="fCol" aria-label="Footer">
+      <h3>Explore</h3>
+      <a href="#rail">Signature styles</a><a href="#tour">Home tour</a><a href="#materials">Materials</a><a href="#estimate">Wall cost estimator</a><a href="#showroom">Showroom</a><a href="#faq">Questions</a>
+    </nav>
+    <div class="fCol">
+      <h3>Visit the studio</h3>
+      <p id="fAd"></p>
+      <p id="fHours"></p>
+      <a class="fLink" id="fMap" href="#" target="_blank" rel="noopener">Get directions →</a>
+    </div>
+    <div class="fCol">
+      <h3>Talk to us</h3>
+      <span id="fWa"></span><span id="fPh"></span>
+      <a class="fLink" id="fIgTxt" href="#" target="_blank" rel="noopener">Instagram @poojadecor28</a>
+      <button class="fLink" id="fBox" type="button">Order free samples →</button>
+    </div>
+  </div>
+  <p class="fWord" aria-hidden="true">Pooja Decor</p>
+  <div class="fBar g">
+    <p>© <span id="yr"></span> Pooja Decor · Belagavi, Karnataka</p>
+    <p class="note">Interior visuals are design renders. Finishes shown are from the Pooja Decor range.</p>
+    <a class="toTop" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with Pooja Decor on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/><path class="i" d="M11.5 9.8c.3-.7.6-.7.9-.7h.7c.2 0 .5 0 .8.6l1 2.4c.1.3.1.5 0 .7l-.5.8c-.2.2-.3.4-.1.8.6 1.1 1.9 2.6 3.8 3.4.4.2.6.1.8-.1l.9-1c.2-.3.5-.3.8-.2l2.3 1.1c.3.2.5.3.6.5 0 .3 0 1.4-.8 2.1-.7.7-1.9 1-3.4.6-2.6-.8-5-2.6-6.6-4.9-1.4-2.1-1.6-3.9-1-5.1z"/></svg></a>
+
+<dialog id="box" aria-labelledby="boxTitle">
+  <div class="dlg">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <p class="eyebrow">Sample box</p>
+    <h3 id="boxTitle">Your samples</h3>
+    <ul class="boxList" id="boxList"></ul>
+    <p class="fine" id="boxNote"></p>
+    <div class="ctas"><a class="btn" id="boxWa" href="#" target="_blank" rel="noopener">Send request on WhatsApp</a><button class="btn ghost" id="boxEnq" type="button">Add to my enquiry</button></div>
+  </div>
+</dialog>
+
+<dialog id="ba" aria-label="Before and after">
+  <div class="baWrap">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="baStage" id="baStage">
+      <img id="baAfter" alt="">
+      <div class="baBefore" id="baBeforeWrap"><img id="baBefore" alt=""></div>
+      <div class="baHandle" id="baHandle" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img src="assets/logo_mark_cream_transparent.png" alt=""></div>
+      <span class="baTag l">Before</span><span class="baTag r">After</span>
+    </div>
+    <p class="baCap">Same wall. Two days of dry installation.</p>
+  </div>
+</dialog>
+
+<div id="cursor" aria-hidden="true"><span></span></div>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
