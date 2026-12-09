@@ -5,6 +5,7 @@ import { initRich } from './rich.js';
 import { initTour } from './tour.js';
 import { initWalk } from './walk.js';
 import { initExtras, track as trackEvent } from './extras.js';
+import { lazyImgs } from './lazy.js';
 
 {
 const C = window.POOJA_CONTENT;
@@ -274,9 +275,10 @@ const cats = ['All', ...new Set(C.materials.map((m) => m.cat))];
 $('#filters').innerHTML = cats.map((c, k) => `<button class="chip" type="button" aria-pressed="${k === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
 $('#matGrid').innerHTML = C.materials.map((m) => `
   <figure class="tile${m.tall ? ' tall' : ''}" data-cat="${esc(m.cat)}">
-    <div class="ph"><img loading="lazy" src="${esc(m.img)}" alt="${esc(m.name)} sample at the Pooja Decor showroom"></div>
+    <div class="ph"><img decoding="async" data-src="${esc(m.img)}" alt="${esc(m.name)} sample at the Pooja Decor showroom"></div>
     <figcaption class="cap"><h3>${esc(m.name)}</h3><p>${esc(m.finish)} · ${esc(m.use)}</p><a href="${esc(waLink(`Hello Pooja Decor, can I get a sample of ${m.name}?`))}" target="_blank" rel="noopener">Ask for a sample</a></figcaption>
   </figure>`).join('');
+lazyImgs($('#matGrid'));
 $('#filters').addEventListener('click', (e) => {
   const b = e.target.closest('.chip'); if (!b) return;
   $$('#filters .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
