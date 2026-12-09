@@ -1,0 +1,30 @@
+{
+ "count": 250,
+ "clips": [
+  {
+   "name": "hero-approach",
+   "first": 1,
+   "last": 50
+  },
+  {
+   "name": "hero-door-open",
+   "first": 51,
+   "last": 100
+  },
+  {
+   "name": "tour-1-dining",
+   "first": 101,
+   "last": 150
+  },
+  {
+   "name": "tour-2-kitchen",
+   "first": 151,
+   "last": 200
+  },
+  {
+   "name": "tour-3-pooja",
+   "first": 201,
+   "last": 250
+  }
+ ]
+}
