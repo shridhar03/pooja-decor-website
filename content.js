@@ -13,8 +13,8 @@ window.POOJA_CONTENT = {
   "styles": [
     {
       "id": "walnut",
-      "media": { "still": "media/web/living-walnut.webp", "stillMobile": "media/web/m/living-walnut.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a walnut fluted feature wall and warm cove light" },
-      "hotspotPos": [[0.5, 0.34], [0.5, 0.035], [0.89, 0.77], [0.353, 0.45]],
+      "media": { "still": "media/v3/web/evening.webp", "stillMobile": "media/v3/web/m/evening.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a walnut fluted feature wall and warm cove light" },
+      "hotspotPos": [[0.6, 0.42], [0.5, 0.08], [0.55, 0.86], [0.38, 0.5]],
       "name": "Walnut Warmth",
       "headline": "Warmth you can",
       "accentWord": "touch.",

@@ -688,3 +688,38 @@ footer::before{display:none}
 .hot.edgeL:hover .tip,.hot.edgeL.on .tip,.hot.edgeL:focus-visible .tip{transform:none}
 @media (max-width:768px){.tile .cap .sampleBtn{font-size:10.5px;letter-spacing:.06em;padding:0;min-height:0;text-align:left;white-space:nowrap;margin-top:6px}.tile .cap h3{font-size:17px}}
 @media (min-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile .ph,.tile.tall .ph{aspect-ratio:5/4}}
+
+/* ===================== v4: crisp, one theme ===================== */
+/* no blur anywhere: frosted glass becomes solid, grain overlay off */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body::after{display:none!important}
+#nav.solid{background:rgba(28,19,14,.97)}
+.details,.hot .tip,.pill,.tStop[aria-current=true],.bModes{background:rgba(24,17,13,.94)}
+dialog::backdrop{background:rgba(12,8,6,.78)}
+.tile img,.tex img{transform:none}
+img{image-rendering:auto}
+canvas{image-rendering:high-quality}
+
+/* hero: pictures only, no words (controls stay) */
+#build .bCopy,#build .bCue span,#bSteps button span{display:none!important}
+
+/* every content section wears the How it works background */
+#materials,#estimate,#visualise,#showroom,#faq,#enquire{position:relative;isolation:isolate;color:#F6EEDD;--ink:#F6EEDD;--bg:#17100B;--soft:#21170F;--line:rgba(233,196,138,.22);--acc:#E9C48A;
+  background:linear-gradient(180deg,rgba(18,12,9,.93),rgba(18,12,9,.87)),var(--secbg,url(media/v3/tex/walnut.webp)) center/cover;background-color:#141010}
+#estimate{--secbg:url(media/v3/tex/charcoal.webp)}
+#showroom{--secbg:url(media/v3/tex/ivory.webp)}
+#showroom{background:linear-gradient(180deg,rgba(18,12,9,.9),rgba(18,12,9,.86)),url(media/v3/tex/ivory.webp) center/cover}
+#faq{--secbg:url(media/v3/tex/charcoal.webp)}
+#materials h2,#estimate h2,#visualise h2,#showroom h2,#faq h2,#enquire h2{color:#F6EEDD}
+#materials .eyebrow,#estimate .eyebrow,#visualise .eyebrow,#showroom .eyebrow,#faq .eyebrow,#enquire .eyebrow{color:#E9C48A}
+#estimate input,#estimate select,#enquire input,#enquire select,#enquire textarea{background:rgba(255,255,255,.04);color:#F6EEDD;border-color:rgba(233,196,138,.25)}
+#estimate select option,#enquire select option{color:#1b130e}
+
+/* footer: logo beside the call to action, no empty block */
+.fCta{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;align-items:center;column-gap:clamp(28px,5vw,80px);padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(40px,5vw,64px)}
+.fCta .fMark{width:clamp(88px,11vw,170px)}
+.fCta .fCtaIn{display:grid;justify-items:start}
+.fCta h2{margin:.1em 0 .45em}
+.fGrid{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(28px,3vw,44px)}
+@media (max-width:560px){.fCta{grid-template-columns:1fr;row-gap:18px}.fCta .fMark{width:84px}}
+@media (max-width:560px){.fGrid{grid-template-columns:1fr 1fr;gap:30px 18px}.fBrand{grid-column:1/-1}.fCol:last-child{grid-column:1/-1}footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}

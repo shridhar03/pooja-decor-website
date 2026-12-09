@@ -9,7 +9,7 @@ export const coverRect = (iw, ih, cw, ch, fx = 0.5, fy = 0.5) => {
 export class Film {
   constructor(canvas, { path, count, ext = 'jpg', digits = 4, prefix = 'f', focus = { x: 0.5, y: 0.5 }, onProgress = () => {} }) {
     Object.assign(this, { canvas, path, count, ext, digits, prefix, focus, onProgress });
-    this.ctx = canvas.getContext('2d', { alpha: false });
+    this.ctx = canvas.getContext('2d', { alpha: false }); this.ctx.imageSmoothingEnabled = true; this.ctx.imageSmoothingQuality = 'high';
     this.frames = new Array(count); this.loaded = 0; this.p = 0; this.shown = -1; this.sp = 0; this.running = false;
     this.resize(); addEventListener('resize', () => { this.resize(); this.shown = -1; });
   }

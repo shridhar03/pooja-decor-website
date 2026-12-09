@@ -42,9 +42,9 @@ export function initBuild(api) {
     if (textTl) textTl.kill();
     gsap.killTweensOf([kick, head, sub]);
     textTl = gsap.timeline()
-      .to([kick, head, sub], { opacity: 0, y: -14, filter: 'blur(6px)', duration: 0.28, ease: 'power2.in', stagger: 0.03 })
+      .to([kick, head, sub], { opacity: 0, y: -14, duration: 0.28, ease: 'power2.in', stagger: 0.03 })
       .add(fill)
-      .fromTo([kick, head, sub], { opacity: 0, y: 22, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out', stagger: 0.07 });
+      .fromTo([kick, head, sub], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07 });
   };
   $$('button', steps).forEach((b, k) => b.addEventListener('click', () => {
     const p = ST[k].at, y = sec.offsetTop + p * (sec.offsetHeight - innerHeight) + 2;
@@ -124,7 +124,7 @@ export function initBuild(api) {
     intro() {
       film.preload(1); // the rest of the film streams in only after the page is open
       if (reduced) return;
-      gsap.from([kick, head, sub], { opacity: 0, y: 30, filter: 'blur(10px)', duration: 1.6, stagger: 0.1, delay: 0.2, ease: 'expo.out' });
+      gsap.from([kick, head, sub], { opacity: 0, y: 30, duration: 1.6, stagger: 0.1, delay: 0.2, ease: 'expo.out' });
       gsap.from('#bSteps li', { opacity: 0, x: 20, duration: 1.2, stagger: 0.06, delay: 0.5, ease: 'expo.out' });
       gsap.fromTo('.bLayers', { scale: 1.12 }, { scale: 1, duration: 2.4, ease: 'expo.out' });
     },

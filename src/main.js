@@ -349,9 +349,14 @@ function reveals() {
   $$('main section:not(#stage):not(#build):not(#tour):not(#marble) .eyebrow').forEach((h) => gsap.from(h, { y: 16, opacity: 0, duration: 1, scrollTrigger: { trigger: h, start: 'top 90%' } }));
   gsap.from('#railTrack .hang', { y: -80, opacity: 0, duration: 1.6, stagger: 0.12, scrollTrigger: { trigger: '#railWrap', start: 'top 80%' },
     onComplete: () => $$('#railTrack .hang').forEach((h, k) => railP.push(k, (k % 2 ? 1 : -1) * 0.15)) });
-  gsap.from('.tile', { y: 50, opacity: 0, duration: 1.3, stagger: 0.07, scrollTrigger: { trigger: '#matGrid', start: 'top 85%' } });
-  gsap.from('.usp li', { y: 20, opacity: 0, stagger: 0.1, scrollTrigger: { trigger: '#usp', start: 'top 92%' } });
   gsap.fromTo('.vid video', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#showroom', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // every content section slides its cards in sideways with the scroll, like How it works
+  [['#texGrid .tex', '#texGrid'], ['#matGrid .tile', '#matGrid'], ['.usp li', '#usp'], ['#estimate .estIn > *', '#estimate'], ['#estimate .estOut', '#estimate'],
+   ['#visualise .vis > *', '#visualise'], ['#showroom .split > *', '#showroom'], ['#faqs > *', '#faq'], ['#enquire form > *', '#enquire']].forEach(([sel, trig], n) => {
+    const els = $$(sel); if (!els.length || !$(trig)) return;
+    gsap.fromTo(els, { x: n % 2 ? -90 : 90, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', stagger: 0.08,
+      scrollTrigger: { trigger: trig, start: 'top 92%', end: 'top 35%', scrub: 1 } });
+  });
   const mm = gsap.matchMedia();
   mm.add('(min-width: 769px)', () => {
     const steps = $('#steps');
