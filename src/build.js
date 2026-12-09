@@ -57,7 +57,7 @@ export function initBuild(api) {
   const glows = $$('.glow', glowsEl);
   const imgs = {};
   $$('.bMode', pin).forEach((im) => { const md = B.modes?.[im.dataset.mode]; if (md) im.dataset.src = (mobile && md.imgMobile) || md.img; imgs[im.dataset.mode] = im; });
-  let mode = 'evening', modeOn = false, lampT = 0;
+  const DEF = B.defaultMode || 'night'; let mode = DEF, modeOn = false, lampT = 0;
   const setMode = (m, user) => {
     mode = m;
     $$('button', modesEl).forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === m));
@@ -96,7 +96,7 @@ export function initBuild(api) {
     const s = smooth(B.signFrom, B.signFrom + 0.04, p);
     sign.style.setProperty('--sign', s.toFixed(3));
     sign.classList.toggle('lit', p > B.signFrom + 0.01);
-    const m = p > B.modesFrom; if (m !== modeOn) { modeOn = m; modesEl.classList.toggle('on', m); pin.classList.toggle('modes', m); if (!m && mode !== 'evening') setMode('evening'); }
+    const m = p > B.modesFrom; if (m !== modeOn) { modeOn = m; modesEl.classList.toggle('on', m); pin.classList.toggle('modes', m); if (!m && mode !== DEF) setMode(DEF); }
     pin.style.setProperty('--shade', (0.55 - smooth(0.0, 0.12, p) * 0.2).toFixed(3));
   };
   ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: (st) => update(st.progress),
@@ -118,7 +118,7 @@ export function initBuild(api) {
     film,
     async ready(onProgress) {
       await film.load(0); film.draw(true); place();
-      showStage(0, true); update(0); setMode('evening');
+      showStage(0, true); update(0); setMode(DEF);
       onProgress?.(1);
     },
     intro() {

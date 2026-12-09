@@ -148,7 +148,7 @@ window.POOJA_CONTENT = {
       { "from": 0.81, "at": 0.86, "step": "Signature", "kicker": "Signature", "head": "Signed <em>in brass.</em>", "sub": "The Pooja Decor mark, backlit on the walnut, glows on as the room settles." },
       { "from": 0.90, "at": 0.97, "step": "Welcome home", "kicker": "Welcome home", "head": "Welcome <em>home.</em>", "sub": "See the same hall by morning, evening and night." }
     ],
-    "lampsFrom": 0.62, "lampsTo": 0.72, "signFrom": 0.815, "modesFrom": 0.9,
+    "lampsFrom": 0.62, "lampsTo": 0.72, "signFrom": 0.815, "modesFrom": 0.9, "defaultMode": "night",
     "sign": { "x": 0.46, "y": 0.395, "w": 0.17 },
     "lamps": [
       { "x": 0.21, "y": 0.078, "kind": "dl", "size": 0.8 }, { "x": 0.78, "y": 0.078, "kind": "dl", "size": 0.8 },
