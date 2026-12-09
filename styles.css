@@ -640,3 +640,19 @@ main>section.band::after,#rail::after,#process::after,footer::before{content:"";
 
 #rail{display:none!important}
 #backRail{display:none!important}
+
+/* ---- Process: photo backgrounds on each step + textured section ---- */
+#process{background:linear-gradient(180deg,rgba(18,12,9,.92),rgba(18,12,9,.86)),url(media/v3/tex/walnut.webp) center/cover;background-color:#141010}
+.steps li{position:relative;overflow:hidden;isolation:isolate;background:#1b1512;border-color:rgba(233,196,138,.22);color:#F6EEDD;justify-content:flex-end;min-height:400px}
+.steps li::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bgi) center/cover no-repeat;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.steps li::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,10,8,.35) 0%,rgba(14,10,8,.55) 40%,rgba(14,10,8,.92) 100%)}
+.steps li:hover::before{transform:scale(1.1)}
+.steps li .n{color:#E9C48A;margin-bottom:auto;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.steps li h3{color:#F6EEDD}
+.steps li p{opacity:.88}
+@media (max-width:768px){.steps li{min-height:300px}}
+
+/* ---- Footer: big PD logo instead of the "Pooja Decor" wordmark ---- */
+footer::before{display:none}
+.fWord{display:flex;justify-content:center;align-items:center;padding:clamp(20px,4vw,56px) 0 clamp(18px,3vw,36px);-webkit-text-stroke:0}
+.fMark{display:block;width:clamp(120px,16vw,230px);aspect-ratio:365/398;background:linear-gradient(165deg,#F6DE9E 0%,#D7A955 45%,#9C6F2E 100%);-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat;opacity:.9;filter:drop-shadow(0 0 1px rgba(233,196,138,.4))}
