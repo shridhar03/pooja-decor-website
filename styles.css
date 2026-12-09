@@ -537,7 +537,7 @@ footer a{color:inherit}
 .bPin[data-mode=morning].modes .glow{opacity:0;transition:opacity .8s}
 .bPin[data-mode=night].modes .glow{opacity:calc(var(--on,0) * .8)}
 .bSign{position:absolute;container-type:inline-size;display:flex;flex-direction:column;align-items:center;gap:4cqw;opacity:var(--sign,0);transform:translateY(calc((1 - var(--sign,0)) * 10px));pointer-events:none}
-.bSign .mark{display:block;width:42%;aspect-ratio:365/398;background:linear-gradient(165deg,#FFF1C9 0%,#E9C27A 30%,#B8873F 55%,#F3D58E 78%,#C99A52 100%);-webkit-mask:url(assets/logo_mark_hd.png) center/contain no-repeat;mask:url(assets/logo_mark_hd.png) center/contain no-repeat}
+.bSign .mark{display:block;width:42%;aspect-ratio:365/398;background:linear-gradient(165deg,#FFF1C9 0%,#E9C27A 30%,#B8873F 55%,#F3D58E 78%,#C99A52 100%);-webkit-mask:url(assets/logo_mark_hd.webp) center/contain no-repeat;mask:url(assets/logo_mark_hd.webp) center/contain no-repeat}
 .bSign b{font:500 11.5cqw/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#FFF1C9,#D9AE62 55%,#B8863F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bSign.lit{filter:drop-shadow(0 1px 0 rgba(40,20,6,.55)) drop-shadow(0 0 .5cqw rgba(255,222,160,calc(var(--sign,0) * .75))) drop-shadow(0 0 2.2cqw rgba(255,180,90,calc(var(--sign,0) * .22)))}
 .bPin[data-mode=morning].modes .bSign{filter:drop-shadow(0 1px 1px rgba(40,20,6,.5))}
@@ -617,7 +617,7 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 @media (max-width:768px){#build .skipIntro{display:none}}
 
 /* ===================== PD mark on every section ===================== */
-:root{--pd-mark:url(assets/logo_mark_hd.png)}
+:root{--pd-mark:url(assets/logo_mark_hd.webp)}
 .eyebrow{display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";flex:none;width:15px;height:16px;background:currentColor;-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat;opacity:.95}
 #pre .eyebrow::before,.tCard .eyebrow::before,#bKick::before{width:13px;height:14px}

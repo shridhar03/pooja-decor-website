@@ -427,7 +427,7 @@ if (filmMode) {
   secs.forEach((s) => io.observe(s));
 })();
 /* ---------------- offline cache: repeat visits open instantly and always get the newest version ---------------- */
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && location.protocol === 'https:') setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500);
 
 /* ---------------- boot: preloader ---------------- */
 const preN = $('#preN'), ring = $('#pre circle');
