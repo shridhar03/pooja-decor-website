@@ -92,7 +92,7 @@ export function initWalk(api) {
 
   gsap.ticker.add((t, dtMs) => { if (started) film.tick(Math.min(0.1, dtMs / 1000)); });
   const st = ScrollTrigger.create({
-    trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * (W.screens || 9)),
+    trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * (matchMedia('(max-width: 768px)').matches ? 7 : (W.screens || 9))),
     pin: '#tPin', scrub: reduced ? true : 0.6, invalidateOnRefresh: true, anticipatePin: 1,
     onEnter: start, onUpdate: (self) => paint(self.progress),
   });

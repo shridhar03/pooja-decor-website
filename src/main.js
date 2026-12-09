@@ -495,3 +495,19 @@ function logoMorph(first) {
 }
 
 }
+
+/* ---------- phone/tablet menu ---------- */
+{
+  const btn = document.getElementById('menuBtn'), m = document.getElementById('mnav');
+  if (btn && m) {
+    const set = (open) => {
+      btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('menuOpen', open);
+      if (open) { m.hidden = false; requestAnimationFrame(() => m.classList.add('on')); if (typeof lenis?.stop === 'function') lenis.stop(); m.querySelector('a')?.focus(); }
+      else { m.classList.remove('on'); if (typeof lenis?.start === 'function') lenis.start(); setTimeout(() => { if (!m.classList.contains('on')) m.hidden = true; }, 350); }
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    m.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+  }
+}

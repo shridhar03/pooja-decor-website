@@ -780,3 +780,25 @@ html,body{overflow-x:clip;max-width:100%}
 @media (min-width:561px) and (max-width:1024px){
   #stage .inUI::before{background:linear-gradient(90deg,rgba(18,12,9,.78),rgba(18,12,9,.35) 45%,transparent 60%)}
 }
+/* ===== phone/tablet menu ===== */
+#menuBtn{display:none}
+#menuBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#mnav{position:fixed;inset:0;z-index:90;background:rgba(16,10,7,.97);display:flex;flex-direction:column;justify-content:center;gap:28px;padding:96px max(7vw,24px) calc(40px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s ease}
+#mnav[hidden]{display:none}
+#mnav.on{opacity:1}
+#mnav nav{display:flex;flex-direction:column}
+#mnav nav a{display:flex;align-items:baseline;gap:16px;min-height:56px;padding:8px 0;border-bottom:1px solid rgba(233,196,138,.16);color:#F6EEDD;text-decoration:none;font:400 clamp(28px,7vw,40px)/1.1 var(--disp)}
+#mnav nav a small{font:500 12px var(--sans);letter-spacing:.14em;color:#E9C48A}
+#mnav .btn{align-self:flex-start;min-height:52px}
+body.menuOpen{overflow:hidden}
+@media (max-width:1024px){
+  #menuBtn{display:grid}
+  #nav{z-index:95}
+}
+/* bigger tap targets on touch */
+@media (pointer:coarse){
+  #tStops button,.counter .arr,.fSocial a{min-width:44px;min-height:44px}
+}
+#visualise{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
+@media (max-width:420px){.brand b{font-size:17px}.brand .badge{width:34px;height:34px}#nav .links .btn{padding:0 11px;font-size:12px;min-height:36px}#nav{gap:6px}}
+#menuBtn[aria-expanded="true"] svg path{d:path("M6 6l12 12M18 6L6 18")}
