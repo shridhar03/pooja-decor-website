@@ -637,3 +637,6 @@ main>section.band::after,#rail::after,#process::after,footer::before{content:"";
 @media (max-width:420px){#nav .brand .badge::before{width:26px;height:28px}}
 .fLogo .badge img{display:none}
 .fLogo .badge::before{content:"";width:42px;height:46px;background:linear-gradient(160deg,#6B1C21,#4A1013);-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat}
+
+#rail{display:none!important}
+#backRail{display:none!important}
