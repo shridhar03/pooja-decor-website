@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/v3/build/f0001.webp" as="image" media="(min-width: 769px)">
 <link rel="preload" href="media/v3/build-m/f0001.webp" as="image" media="(max-width: 768px)">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=202612091158">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Pooja Decor","slogan":"Walls that speak. Spaces that inspire.","address":{"@type":"PostalAddress","addressLocality":"Belagavi","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.instagram.com/poojadecor28/"]}</script>
 </head>
 <body>
@@ -135,6 +135,20 @@
   </div>
 </section>
 
+<!-- ============ THE RAIL ============ -->
+<section id="rail" class="dark">
+  <div class="g head">
+    <h2>Pick a mood <em>for your home.</em></h2>
+    <p>Four signature styles. Touch one to step inside it.</p>
+  </div>
+  <div class="railWrap" id="railWrap">
+    <div class="rod"></div>
+    <div class="railTrack" id="railTrack"></div>
+  </div>
+  <div class="g railNav"><button class="arr" id="rPrev" aria-label="Scroll rail left">←</button><button class="arr" id="rNext" aria-label="Scroll rail right">→</button></div>
+</section>
+
+<!-- ============ HOME TOUR ============ -->
 <section id="tour" aria-label="Full-house tour" hidden tabindex="-1">
   <div class="tPin" id="tPin">
     <div class="tView" id="tView">
@@ -147,19 +161,6 @@
     <nav class="tStops" id="tStops" aria-label="Tour chapters"></nav>
     <div class="tBar"><i id="tBar"></i></div>
   </div>
-</section>
-
-<!-- ============ THE RAIL ============ -->
-<section id="rail" class="dark">
-  <div class="g head">
-    <h2>Pick a mood <em>for your home.</em></h2>
-    <p>Four signature styles. Touch one to step inside it.</p>
-  </div>
-  <div class="railWrap" id="railWrap">
-    <div class="rod"></div>
-    <div class="railTrack" id="railTrack"></div>
-  </div>
-  <div class="g railNav"><button class="arr" id="rPrev" aria-label="Scroll rail left">←</button><button class="arr" id="rNext" aria-label="Scroll rail right">→</button></div>
 </section>
 
 <!-- ============ MARBLE ============ -->
@@ -381,7 +382,7 @@
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/lenis.min.js"></script>
-<script src="content.js"></script>
-<script src="app.js"></script>
+<script src="content.js?v=202612091158"></script>
+<script src="app.js?v=202612091158"></script>
 </body>
 </html>
