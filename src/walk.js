@@ -1,7 +1,7 @@
 // Pooja Decor: the Home tour as one scroll-driven walkthrough.
-// The home starts small (half size) like a model on a table, grows to fill the screen, the camera
+// The home fills the screen from the first frame; the camera
 // walks in through the door and on through the hall, dining room, kitchen and pooja room (real frames),
-// turns into the bedroom, then pulls back to the whole home, which shrinks back to half size.
+// turns into the bedroom, then pulls back to the whole home, still full screen.
 import { Film, coverRect } from './film.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -72,9 +72,9 @@ export function initWalk(api) {
   const paint = (p) => {
     // size: half at the very start and the very end
     const grow = ease(seg(p, 0, P.grow)), shrink = ease(seg(p, P.shrink, 1));
-    const sc = 0.5 + 0.5 * grow - 0.5 * shrink;
+    const sc = 1; // full size from the first frame to the last (owner's request)
     frame.style.setProperty('--s', sc.toFixed(4));
-    frame.style.setProperty('--rad', ((1 - grow + shrink) * 28).toFixed(1) + 'px');
+    frame.style.setProperty('--rad', '0px');
     // the walk-through film
     film.setProgress(seg(p, P.grow, P.filmEnd));
     // bedroom and whole home stills cross-fade in, each with a slow push
