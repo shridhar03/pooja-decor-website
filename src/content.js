@@ -13,7 +13,7 @@ window.POOJA_CONTENT = {
   "styles": [
     {
       "id": "walnut",
-      "media": { "still": "media/web/living-walnut.jpg", "stillMobile": "media/web/m/living-walnut.jpg", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a walnut fluted feature wall and warm cove light" },
+      "media": { "still": "media/web/living-walnut.webp", "stillMobile": "media/web/m/living-walnut.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a walnut fluted feature wall and warm cove light" },
       "hotspotPos": [[0.5, 0.34], [0.5, 0.035], [0.89, 0.77], [0.353, 0.45]],
       "name": "Walnut Warmth",
       "headline": "Warmth you can",
@@ -40,7 +40,7 @@ window.POOJA_CONTENT = {
     },
     {
       "id": "marble",
-      "media": { "still": "media/web/living-marble.jpg", "stillMobile": "media/web/m/living-marble.jpg", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a white Statuario marble-look wall and brushed-gold strips" },
+      "media": { "still": "media/web/living-marble.webp", "stillMobile": "media/web/m/living-marble.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a white Statuario marble-look wall and brushed-gold strips" },
       "hotspotPos": [[0.5, 0.30], [0.5, 0.035], [0.89, 0.81], [0.742, 0.45]],
       "name": "Italian Marble Luxe",
       "headline": "Marble,",
@@ -67,7 +67,7 @@ window.POOJA_CONTENT = {
     },
     {
       "id": "charcoal",
-      "media": { "still": "media/web/living-charcoal.jpg", "stillMobile": "media/web/m/living-charcoal.jpg", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with charcoal louver panels and a dark stone-look slab" },
+      "media": { "still": "media/web/living-charcoal.webp", "stillMobile": "media/web/m/living-charcoal.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with charcoal louver panels and a dark stone-look slab" },
       "hotspotPos": [[0.5, 0.42], [0.5, 0.035], [0.87, 0.81], [0.611, 0.48]],
       "name": "Charcoal Noir",
       "headline": "Drama,",
@@ -94,7 +94,7 @@ window.POOJA_CONTENT = {
     },
     {
       "id": "ivory",
-      "media": { "still": "media/web/living-ivory.jpg", "stillMobile": "media/web/m/living-ivory.jpg", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Japandi living room with ivory fluted panels and light-oak slats" },
+      "media": { "still": "media/web/living-ivory.webp", "stillMobile": "media/web/m/living-ivory.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Japandi living room with ivory fluted panels and light-oak slats" },
       "hotspotPos": [[0.6, 0.40], [0.5, 0.035], [0.89, 0.79], [0.29, 0.45]],
       "name": "Ivory Calm",
       "headline": "Quiet,",
@@ -136,9 +136,9 @@ window.POOJA_CONTENT = {
   "hero": {
     "doorFocus": { "x": 0.5, "y": 0.56 },
     "frameSplit": 122,
-    "frames": { "desktop": { "path": "media/frames/hero/", "count": 314, "ext": "jpg", "prefix": "f", "digits": 4 }, "mobile": { "path": "media/frames/hero-m/", "count": 314, "ext": "jpg", "prefix": "f", "digits": 4 } },
+    "frames": { "desktop": { "path": "media/frames/hero/", "count": 314, "ext": "webp", "prefix": "f", "digits": 4 }, "mobile": { "path": "media/frames/hero-m/", "count": 314, "ext": "webp", "prefix": "f", "digits": 4 } },
     "scrubVideo": "",
-    "poster": { "day": "media/web/bungalow.jpg", "night": "", "dayMobile": "media/web/m/bungalow.jpg", "nightMobile": "" },
+    "poster": { "day": "media/web/bungalow.webp", "night": "", "dayMobile": "media/web/m/bungalow.webp", "nightMobile": "" },
     "nightFrom": "18:45",
     "nightTo": "06:00"
   },
@@ -146,13 +146,13 @@ window.POOJA_CONTENT = {
     "playbackRate": 1,
     "hold": 3.4,
     "stops": [
-      { "short": "Arrive", "title": "The front door", "eyebrow": "Exterior", "text": "A walnut fluted pivot door framed in Kota stone, with brass lanterns either side. The first wall your guests touch.", "panels": "Walnut fluted cladding, brass pulls", "img": "media/web/bungalow.jpg", "imgMobile": "media/web/m/bungalow.jpg", "alt": "Bungalow at golden hour with a walnut fluted double door" },
-      { "short": "Living", "title": "The living room", "eyebrow": "Ground floor", "text": "A double-height feature wall in walnut flutes, washed by a warm cove light from above.", "panels": "Walnut fluted WPC, charcoal grooves, cove LED", "img": "media/web/living-walnut.jpg", "imgMobile": "media/web/m/living-walnut.jpg", "videos": ["media/hero-approach.mp4", "media/hero-door-open.mp4"], "alt": "Living room with a walnut fluted feature wall" },
-      { "short": "Dining", "title": "The dining room", "eyebrow": "Ground floor", "text": "Through the archway, a long table under a panelled wall that carries the walnut through.", "panels": "Walnut fluted WPC, brass profile strips", "img": "media/web/tour-dining.jpg", "imgMobile": "media/web/m/tour-dining.jpg", "video": "media/tour-1-dining.mp4", "alt": "Dining room with a long table and a panelled wall" },
-      { "short": "Kitchen", "title": "The kitchen", "eyebrow": "Ground floor", "text": "A charcoal fluted island and warm pendants. Panels wipe clean and shrug off steam.", "panels": "Charcoal fluted panel, stone-look top", "img": "media/web/tour-kitchen.jpg", "imgMobile": "media/web/m/tour-kitchen.jpg", "video": "media/tour-2-kitchen.mp4", "alt": "Kitchen with a charcoal fluted island" },
-      { "short": "Pooja room", "title": "The pooja room", "eyebrow": "Ground floor", "text": "An arched walnut niche between brass jali panels, lit softly from a hidden cove.", "panels": "Ivory fluted panels, walnut niche, brass jali", "img": "media/web/tour-pooja.jpg", "imgMobile": "media/web/m/tour-pooja.jpg", "video": "media/tour-3-pooja.mp4", "alt": "Pooja room with an arched walnut niche, diyas and a marigold garland" },
-      { "short": "Bedroom", "title": "Upstairs, the bedroom", "eyebrow": "First floor", "text": "A floor-to-ceiling walnut headboard wall with slim brass reading lights. Quiet, warm, restful.", "panels": "Walnut fluted headboard wall, cove LED", "img": "media/web/tour-bedroom.jpg", "imgMobile": "media/web/m/tour-bedroom.jpg", "alt": "Master bedroom with a walnut fluted headboard wall" },
-      { "short": "Whole home", "title": "The whole home", "eyebrow": "Every room", "text": "One house, one material story, from the front door to the bedroom. Ours, installed dry in days.", "panels": "Book a free site visit to plan yours", "img": "media/web/tour-cutaway.jpg", "imgMobile": "media/web/m/tour-cutaway.jpg", "alt": "Cutaway view of the whole bungalow, room by room" }
+      { "short": "Arrive", "title": "The front door", "eyebrow": "Exterior", "text": "A walnut fluted pivot door framed in Kota stone, with brass lanterns either side. The first wall your guests touch.", "panels": "Walnut fluted cladding, brass pulls", "img": "media/web/bungalow.webp", "imgMobile": "media/web/m/bungalow.webp", "alt": "Bungalow at golden hour with a walnut fluted double door" },
+      { "short": "Living", "title": "The living room", "eyebrow": "Ground floor", "text": "A double-height feature wall in walnut flutes, washed by a warm cove light from above.", "panels": "Walnut fluted WPC, charcoal grooves, cove LED", "img": "media/web/living-walnut.webp", "imgMobile": "media/web/m/living-walnut.webp", "videos": ["media/hero-approach.mp4", "media/hero-door-open.mp4"], "alt": "Living room with a walnut fluted feature wall" },
+      { "short": "Dining", "title": "The dining room", "eyebrow": "Ground floor", "text": "Through the archway, a long table under a panelled wall that carries the walnut through.", "panels": "Walnut fluted WPC, brass profile strips", "img": "media/web/tour-dining.webp", "imgMobile": "media/web/m/tour-dining.webp", "video": "media/tour-1-dining.mp4", "alt": "Dining room with a long table and a panelled wall" },
+      { "short": "Kitchen", "title": "The kitchen", "eyebrow": "Ground floor", "text": "A charcoal fluted island and warm pendants. Panels wipe clean and shrug off steam.", "panels": "Charcoal fluted panel, stone-look top", "img": "media/web/tour-kitchen.webp", "imgMobile": "media/web/m/tour-kitchen.webp", "video": "media/tour-2-kitchen.mp4", "alt": "Kitchen with a charcoal fluted island" },
+      { "short": "Pooja room", "title": "The pooja room", "eyebrow": "Ground floor", "text": "An arched walnut niche between brass jali panels, lit softly from a hidden cove.", "panels": "Ivory fluted panels, walnut niche, brass jali", "img": "media/web/tour-pooja.webp", "imgMobile": "media/web/m/tour-pooja.webp", "video": "media/tour-3-pooja.mp4", "alt": "Pooja room with an arched walnut niche, diyas and a marigold garland" },
+      { "short": "Bedroom", "title": "Upstairs, the bedroom", "eyebrow": "First floor", "text": "A floor-to-ceiling walnut headboard wall with slim brass reading lights. Quiet, warm, restful.", "panels": "Walnut fluted headboard wall, cove LED", "img": "media/web/tour-bedroom.webp", "imgMobile": "media/web/m/tour-bedroom.webp", "alt": "Master bedroom with a walnut fluted headboard wall" },
+      { "short": "Whole home", "title": "The whole home", "eyebrow": "Every room", "text": "One house, one material story, from the front door to the bedroom. Ours, installed dry in days.", "panels": "Book a free site visit to plan yours", "img": "media/web/tour-cutaway.webp", "imgMobile": "media/web/m/tour-cutaway.webp", "alt": "Cutaway view of the whole bungalow, room by room" }
     ]
   },
   "morphs": {},

@@ -26,7 +26,7 @@ export class Film {
     const order = [];
     for (const step of [8, 4, 2, 1]) for (let i = 0; i < this.count; i += step) if (!order.includes(i)) order.push(i);
     const coarse = order.slice(0, Math.ceil(this.count / 8));
-    await Promise.all(coarse.map((i) => this.load(i).then(() => this.onProgress(this.loaded / coarse.length * firstGoal))));
+    for (let k = 0; k < coarse.length; k += 8) await Promise.all(coarse.slice(k, k + 8).map((i) => this.load(i)));
     (async () => { const rest = order.slice(coarse.length); for (let k = 0; k < rest.length; k += 6) await Promise.all(rest.slice(k, k + 6).map((i) => this.load(i))); })();
   }
   resize() {

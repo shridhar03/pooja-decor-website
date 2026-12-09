@@ -117,7 +117,7 @@ export function initTour(api) {
   });
 
   // fetch the first clips as the tour comes close; play while it fills most of the screen
-  ScrollTrigger.create({ trigger: sec, start: 'top 220%', once: true, onEnter: () => clips.forEach((l) => l[0] && (l[0].preload = 'auto')) });
+  ScrollTrigger.create({ trigger: sec, start: 'top 160%', once: true, onEnter: () => { const f = clips.find((l) => l.length); if (f) f[0].preload = 'auto'; } });
   ScrollTrigger.create({
     trigger: sec, start: 'top 45%', end: 'bottom 55%',
     onToggle: (s) => { inView = s.isActive; if (reduced) return; if (inView && !playing && !sec.dataset.userPaused) loop(shown); if (!inView && playing) pause(); },

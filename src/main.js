@@ -1,5 +1,4 @@
 // Pooja Decor — page choreography: preloader, smooth scroll, the stage, rails, sections, enquiry.
-import { Stage } from './scene.js';
 import { Film, louver, coverRect } from './film.js';
 import { initTour } from './tour.js';
 import { initExtras, track as trackEvent } from './extras.js';
@@ -25,6 +24,16 @@ const price = (s) => (s.priceFrom ? `From ₹ ${esc(s.priceFrom)} / sq ft` : 'Ra
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: 'expo.out', duration: 1.2 });
+
+/* ---------------- the 3D engine loads only when needed (it is the heaviest file) ---------------- */
+let stagePromise = null;
+const loadStage = () => stagePromise || (stagePromise = new Promise((res, rej) => {
+  if (window.PDStage) { res(window.PDStage); return; }
+  const sc = document.createElement('script'); sc.src = 'app-3d.js'; sc.async = true;
+  sc.onload = () => (window.PDStage ? res(window.PDStage) : rej(new Error('3D engine missing')));
+  sc.onerror = () => { stagePromise = null; rej(new Error('3D engine failed to load')); };
+  document.head.appendChild(sc);
+}));
 
 /* ---------------- smooth scroll ---------------- */
 let lenis = null;
@@ -392,7 +401,7 @@ if (filmMode) {
       if (!stage) {
         freeBtn.textContent = 'Loading the 3D room…';
         await new Promise((r) => requestAnimationFrame(r));
-        try { stage = new Stage($('#gl'), C, { mobile, reduced }); stage.listeners.push((p) => { if (free3d) stageUI(p); }); }
+        try { const Stage = await loadStage(); stage = new Stage($('#gl'), C, { mobile, reduced }); stage.listeners.push((p) => { if (free3d) stageUI(p); }); }
         catch (err) { console.warn('WebGL unavailable', err); freeBtn.textContent = '3D is not available on this device'; freeBtn.disabled = true; return; }
       }
       free3d = true; stage.setStyle(cur, { instant: true }); stage.jumpTo(1); stage.visible = true; stage.start();
@@ -413,15 +422,17 @@ const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
 const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])];
 (async function boot() {
   goal = 18;
-  await Promise.race([document.fonts?.ready, wait(1500)]);
-  let done = 0; await Promise.all(imgs.map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = () => { done++; goal = 18 + (done / imgs.length) * 22; r(); }; im.src = src; })));
+  await Promise.race([document.fonts?.ready, wait(900)]);
+  let done = 0; await Promise.race([wait(filmMode ? 1200 : 4000), Promise.all(imgs.map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = () => { done++; goal = 18 + (done / imgs.length) * 22; r(); }; im.src = src; })))]);
   await frame();
   if (filmMode) {
     document.documentElement.classList.add('filmMode');
     film = new Film($('#film'), { path: FR.path, count: FR.count, ext: FR.ext || 'jpg', prefix: FR.prefix ?? 'f', digits: FR.digits || 4, focus: H.doorFocus, onProgress: (x) => { goal = 40 + x * 45; } });
     film.visible = true;
     photoSrc = still(S[0]); pImg.src = photoSrc;
-    await Promise.race([film.preload(1), wait(12000)]);
+    // show the page as soon as the first frame is in; the rest stream in behind it
+    await Promise.race([film.load(0).then(() => { goal = 85; }), wait(6000)]);
+    film.preload(1);
     await new Promise((r) => { if (pImg.complete) r(); else { pImg.addEventListener('load', r, { once: true }); pImg.addEventListener('error', r, { once: true }); } });
   }
   if (filmMode && !film.frames.some((f) => f && f.ok)) { // the film's files are not here: fall back to the 3D walk-through
@@ -434,6 +445,7 @@ const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])]
     gsap.ticker.add((t, dtMs) => { if (film.visible) film.tick(Math.min(0.1, dtMs / 1000)); });
   } else {
     try {
+      const Stage = await loadStage();
       stage = new Stage($('#gl'), C, { mobile, reduced, onProgress: (x) => { goal = 40 + x * 45; } });
       await frame();
       snaps = S.map((_, i) => stage.snapshot(i));
