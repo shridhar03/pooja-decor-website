@@ -378,7 +378,11 @@ function placePhotoHots() {
   const pos = S[cur].hotspotPos || [], box = photo.getBoundingClientRect();
   const im = pImg.naturalWidth ? pImg : { naturalWidth: 16, naturalHeight: 9 };
   const r = coverRect(im.naturalWidth, im.naturalHeight, box.width, box.height);
-  $$('.hot').forEach((h, k) => { const q = pos[k]; if (!q) { h.style.opacity = 0; return; } h.style.opacity = 1; h.style.transform = `translate3d(${(r.x + q[0] * r.w).toFixed(1)}px,${(r.y + q[1] * r.h).toFixed(1)}px,0)`; });
+  const W = box.width, H = box.height;
+  $$('.hot').forEach((h, k) => { const q = pos[k]; if (!q) { h.style.opacity = 0; return; }
+    const x = Math.min(W - 28, Math.max(28, r.x + q[0] * r.w)), y = Math.min(H - 28, Math.max(28, r.y + q[1] * r.h));
+    h.classList.toggle('edgeR', x > W - 130); h.classList.toggle('edgeL', x < 130);
+    h.style.opacity = 1; h.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; });
 }
 if (filmMode) { pImg.addEventListener('load', () => placePhotoHots()); addEventListener('resize', () => placePhotoHots()); }
 let stageP = 0;
