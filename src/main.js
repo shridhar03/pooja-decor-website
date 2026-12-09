@@ -3,6 +3,7 @@ import { louver, coverRect } from './film.js';
 import { initBuild } from './build.js';
 import { initRich } from './rich.js';
 import { initTour } from './tour.js';
+import { initWalk } from './walk.js';
 import { initExtras, track as trackEvent } from './extras.js';
 
 {
@@ -358,7 +359,7 @@ function reveals() {
       scrollTrigger: { trigger: trig, start: 'top bottom', end: 'top 50%', scrub: 0.6 } });
   });
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 769px)', () => {
+  mm.add('(min-width: 769px) and (min-aspect-ratio: 1/1)', () => {
     const steps = $('#steps');
     gsap.to(steps, { x: () => -(steps.scrollWidth - innerWidth), ease: 'none',
       scrollTrigger: { trigger: '#process', start: 'top top', end: () => '+=' + (steps.scrollWidth - innerWidth + innerHeight * 0.3), pin: '.pin', scrub: 1, invalidateOnRefresh: true } });
@@ -458,7 +459,7 @@ const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])]
   fillStyle(0); setStyle(0, { instant: true }); syncSummary();
   stageUI(1);
   try { extras = initExtras(api); } catch (err) { console.warn('extras', err); }
-  try { initTour(api); } catch (err) { console.warn('tour', err); }
+  try { if (!(C.tour?.walk && initWalk(api))) initTour(api); } catch (err) { console.warn('tour', err); }
   try { initRich(api); } catch (err) { console.warn('rich', err); }
   syncSummary();
   reveals();
