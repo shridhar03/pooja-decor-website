@@ -32,15 +32,16 @@ export function initBuild(api) {
   /* ---------- stage copy and step rail ---------- */
   const ST = B.stages;
   steps.innerHTML = ST.map((s, i) => `<li data-i="${i}"><button type="button" aria-label="${s.step}"><i></i><span>${s.step}</span></button></li>`).join('');
-  let shownStage = -1;
+  let shownStage = -1, textTl = null;
   const showStage = (i, instant) => {
     if (i === shownStage) return; shownStage = i;
-    const s = ST[i];
     $$('li', steps).forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); });
-    const fill = () => { kick.textContent = `${String(i + 1).padStart(2, '0')} · ${s.kicker}`; head.innerHTML = s.head; sub.textContent = s.sub || ''; };
+    // always write the stage that is current when the swap happens (fast scrolling skips stages)
+    const fill = () => { const j = shownStage, s = ST[j]; kick.textContent = `${String(j + 1).padStart(2, '0')} · ${s.kicker}`; head.innerHTML = s.head; sub.textContent = s.sub || ''; };
     if (instant || reduced) { fill(); return; }
+    if (textTl) textTl.kill();
     gsap.killTweensOf([kick, head, sub]);
-    gsap.timeline()
+    textTl = gsap.timeline()
       .to([kick, head, sub], { opacity: 0, y: -14, filter: 'blur(6px)', duration: 0.28, ease: 'power2.in', stagger: 0.03 })
       .add(fill)
       .fromTo([kick, head, sub], { opacity: 0, y: 22, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out', stagger: 0.07 });
@@ -117,11 +118,11 @@ export function initBuild(api) {
     film,
     async ready(onProgress) {
       await film.load(0); film.draw(true); place();
-      film.preload(1);
       showStage(0, true); update(0); setMode('evening');
       onProgress?.(1);
     },
     intro() {
+      film.preload(1); // the rest of the film streams in only after the page is open
       if (reduced) return;
       gsap.from([kick, head, sub], { opacity: 0, y: 30, filter: 'blur(10px)', duration: 1.6, stagger: 0.1, delay: 0.2, ease: 'expo.out' });
       gsap.from('#bSteps li', { opacity: 0, x: 20, duration: 1.2, stagger: 0.06, delay: 0.5, ease: 'expo.out' });

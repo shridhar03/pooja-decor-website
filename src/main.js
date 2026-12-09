@@ -430,7 +430,7 @@ const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])]
   };
   let build = null;
   try { build = initBuild(api); } catch (err) { console.warn('build', err); }
-  if (build) await Promise.race([build.ready((x) => { goal = 30 + x * 60; }), wait(6000)]);
+  if (build) await Promise.race([build.ready((x) => { goal = 30 + x * 60; }), wait(3500)]);
   goal = 90;
   snaps = S.map((s) => (s.media?.stillMobile || s.media?.still || s.swatch));
   $('#miniStyles').innerHTML = snaps.map((u, i) => `<img loading="lazy" src="${u}" alt="${esc(S[i].name)}">`).join('');

@@ -570,7 +570,7 @@ footer a{color:inherit}
   .bCopy{justify-content:flex-start;padding-top:calc(104px + env(safe-area-inset-top,0px));max-width:100%}
   .bCopy h1{font-size:clamp(38px,11vw,60px)}
   .bCopy .sub{font-size:14.5px;margin-top:14px;max-width:34ch}
-  .bShade{background:linear-gradient(180deg,rgba(12,8,7,.72) 0%,rgba(12,8,7,.35) 40%,transparent 58%),linear-gradient(0deg,rgba(12,8,7,.55),transparent 30%)}
+  .bShade{background:linear-gradient(180deg,rgba(12,8,7,.86) 0%,rgba(12,8,7,.6) 30%,rgba(12,8,7,.2) 46%,transparent 60%),linear-gradient(0deg,rgba(12,8,7,.55),transparent 30%)}
   .bSteps{right:10px;top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:none}
   .bSteps button span{display:none}
   .bModes button{padding:0 14px;font-size:13px}
