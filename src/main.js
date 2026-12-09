@@ -355,7 +355,7 @@ function reveals() {
    ['#visualise .vis > *', '#visualise'], ['#showroom .split > *', '#showroom'], ['#faqs > *', '#faq'], ['#enquire form > *', '#enquire']].forEach(([sel, trig], n) => {
     const els = $$(sel); if (!els.length || !$(trig)) return;
     gsap.fromTo(els, { x: n % 2 ? -90 : 90, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', stagger: 0.08,
-      scrollTrigger: { trigger: trig, start: 'top 92%', end: 'top 35%', scrub: 1 } });
+      scrollTrigger: { trigger: trig, start: 'top bottom', end: 'top 50%', scrub: 0.6 } });
   });
   const mm = gsap.matchMedia();
   mm.add('(min-width: 769px)', () => {

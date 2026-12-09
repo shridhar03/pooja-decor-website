@@ -723,3 +723,5 @@ canvas{image-rendering:high-quality}
 .fGrid{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(28px,3vw,44px)}
 @media (max-width:560px){.fCta{grid-template-columns:1fr;row-gap:18px}.fCta .fMark{width:84px}}
 @media (max-width:560px){.fGrid{grid-template-columns:1fr 1fr;gap:30px 18px}.fBrand{grid-column:1/-1}.fCol:last-child{grid-column:1/-1}footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.vid{background:#1c140f url(assets/marble-and-gold-fluted.jpg) center/cover}
+.vid video{object-fit:cover}
