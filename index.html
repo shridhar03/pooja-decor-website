@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('pd-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<style>.seen #pre{display:none!important}#build .bLayers{background:#120c09 url(media/v3/build/f0001.webp) center/cover no-repeat}@media (max-width:768px){#build .bLayers{background-image:url(media/v3/build-m/f0001.webp)}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pooja Decor — Premium Wall Panels & Interiors in Belagavi</title>
 <meta name="claude:search" content="A cinematic one-page website for an interior wall-panel studio. A photoreal film of a bungalow plays as you scroll, the front door opens and the camera walks into a living room, where you pick one of four interior styles from hanging panel samples and watch the wall turn over like louvers to the new finish, then take a scroll-driven tour through dining room, kitchen, pooja room and bedroom. Also has a real-time 3D free-look mode, a wall cost estimator, a sample box, a materials gallery, showroom, process steps and an enquiry form that sends to WhatsApp. Like a luxury interiors brand site with a 3D walkthrough.">
@@ -10,12 +12,12 @@
 <meta property="og:description" content="Premium WPC, PVC and marble wall panels, designed and installed in Belagavi.">
 <meta property="og:image" content="assets/showroom-panel-wall.jpg">
 <meta name="theme-color" content="#2A1A12">
-<link rel="icon" href="assets/logo_circle_cream.png">
+<link rel="icon" href="assets/favicon-64.png">
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/v3/build/f0001.webp" as="image" media="(min-width: 769px)">
 <link rel="preload" href="media/v3/build-m/f0001.webp" as="image" media="(max-width: 768px)">
-<link rel="stylesheet" href="styles.css?v=202612091350">
+<link rel="stylesheet" href="styles.css?v=202612091357">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Pooja Decor","slogan":"Walls that speak. Spaces that inspire.","address":{"@type":"PostalAddress","addressLocality":"Belagavi","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.instagram.com/poojadecor28/"]}</script>
 </head>
 <body>
@@ -152,7 +154,7 @@
 <section id="tour" aria-label="Full-house tour" hidden tabindex="-1">
   <div class="tPin" id="tPin">
     <div class="tView" id="tView">
-      <img id="tImg" alt="" decoding="async">
+      <img id="tImg" loading="lazy" decoding="async" alt="" decoding="async">
       <div class="tShade"></div>
       <div class="tCard g" id="tCard" aria-live="polite"></div>
     </div>
@@ -219,7 +221,7 @@
 <!-- ============ SHOWROOM ============ -->
 <section id="showroom" class="band">
   <div class="g split">
-    <div class="vid"><video poster="assets/marble-and-gold-fluted.jpg" muted playsinline preload="none" aria-label="The Pooja Decor showroom panel wall"></video></div>
+    <div class="vid"><video muted playsinline preload="none" aria-label="The Pooja Decor showroom panel wall"></video></div>
     <div class="visit">
       <p class="eyebrow">Showroom</p>
       <h2>Come feel the panels <em>in person.</em></h2>
@@ -282,7 +284,7 @@
     </form>
     <aside class="summary" aria-live="polite">
       <p class="eyebrow">Your selection</p>
-      <div class="sumImg"><img id="sumImg" alt=""></div>
+      <div class="sumImg"><img id="sumImg" loading="lazy" decoding="async" alt=""></div>
       <h3 id="sumName"></h3>
       <ul id="sumMats"></ul>
       <div class="chips static" id="sumRooms"></div>
@@ -357,8 +359,8 @@
   <div class="baWrap">
     <button class="x" type="button" data-close aria-label="Close">×</button>
     <div class="baStage" id="baStage">
-      <img id="baAfter" alt="">
-      <div class="baBefore" id="baBeforeWrap"><img id="baBefore" alt=""></div>
+      <img id="baAfter" loading="lazy" decoding="async" alt="">
+      <div class="baBefore" id="baBeforeWrap"><img id="baBefore" loading="lazy" decoding="async" alt=""></div>
       <div class="baHandle" id="baHandle" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img src="assets/logo_mark_cream_transparent.png" alt=""></div>
       <span class="baTag l">Before</span><span class="baTag r">After</span>
     </div>
@@ -371,7 +373,7 @@
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/lenis.min.js"></script>
-<script src="content.js?v=202612091350"></script>
-<script src="app.js?v=202612091350"></script>
+<script src="content.js?v=202612091357"></script>
+<script src="app.js?v=202612091357"></script>
 </body>
 </html>

@@ -133,7 +133,7 @@ const track = $('#railTrack');
 track.innerHTML = S.map((s, i) => `
   <button class="hang" data-i="${i}" data-cursor="Open" aria-label="Open ${esc(s.name)}">
     <span class="spot"></span><span class="hook"></span>
-    <span class="plate" style="background-image:url('${esc(s.swatch)}')"><span class="no">Style ${pad(i + 1)}</span><span class="name">${esc(s.name)}</span></span>
+    <span class="plate"><span class="no">Style ${pad(i + 1)}</span><span class="name">${esc(s.name)}</span></span>
   </button>`).join('');
 const railP = new Pendulums($$('.hang', track), { length: 1.6, wind: 1 });
 pendulums.push(railP);
@@ -418,6 +418,17 @@ if (filmMode) {
   });
 }
 
+
+/* ---------------- section textures load only when near the screen ---------------- */
+(() => {
+  const secs = document.querySelectorAll('main > section, #process, footer');
+  if (!('IntersectionObserver' in window)) { secs.forEach((s) => s.classList.add('near')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('near'); io.unobserve(e.target); } }), { rootMargin: '900px 0px' });
+  secs.forEach((s) => io.observe(s));
+})();
+/* ---------------- offline cache: repeat visits open instantly and always get the newest version ---------------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
 /* ---------------- boot: preloader ---------------- */
 const preN = $('#preN'), ring = $('#pre circle');
 let shown = 0, goal = 0;
@@ -426,10 +437,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
 const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])];
 (async function boot() {
-  const firstVisit = (() => { try { const v = sessionStorage.getItem('pd-intro'); sessionStorage.setItem('pd-intro', '1'); return !v; } catch (_) { return true; } })();
+  const firstVisit = !document.documentElement.classList.contains('seen');
+  try { localStorage.setItem('pd-seen', '1'); } catch (_) {}
   if (!firstVisit) document.documentElement.classList.add('quickIntro');
   goal = 12;
-  await Promise.race([document.fonts?.ready, wait(700)]);
+  await Promise.race([document.fonts?.ready, wait(firstVisit ? 200 : 0)]);
   document.documentElement.classList.add('filmMode');
   photoSrc = still(S[0]); pImg.loading = 'lazy'; pImg.src = photoSrc; photo.classList.add('on');
   const api = {
@@ -439,7 +451,7 @@ const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])]
   };
   let build = null;
   try { build = initBuild(api); } catch (err) { console.warn('build', err); }
-  if (build) await Promise.race([build.ready((x) => { goal = 30 + x * 60; }), wait(3500)]);
+  if (build) await Promise.race([build.ready((x) => { goal = 30 + x * 60; }), wait(firstVisit ? 250 : 0)]);
   goal = 90;
   snaps = S.map((s) => (s.media?.stillMobile || s.media?.still || s.swatch));
   $('#miniStyles').innerHTML = snaps.map((u, i) => `<img loading="lazy" src="${u}" alt="${esc(S[i].name)}">`).join('');
@@ -450,10 +462,10 @@ const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])]
   try { initRich(api); } catch (err) { console.warn('rich', err); }
   syncSummary();
   reveals();
-  goal = 100; await wait(reduced ? 150 : firstVisit ? 700 : 250);
+  goal = 100; if (firstVisit) await wait(reduced ? 40 : 80);
   gsap.ticker.remove(counter);
-  await logoMorph(firstVisit);
   if (lenis) lenis.start();
+  if (firstVisit) await logoMorph(true); else { $('#pre').style.display = 'none'; document.documentElement.classList.add('ready'); }
   build?.intro();
   if (!reduced) gsap.from('#nav .links, #nav .tools', { opacity: 0, y: -16, duration: 1.2, delay: 0.1, stagger: 0.08 });
   ScrollTrigger.refresh();
@@ -470,12 +482,12 @@ function logoMorph(first) {
   badge.style.opacity = 0;
   return new Promise((res) => {
     gsap.timeline({ onComplete: () => { badge.style.opacity = ''; finish(); res(); } })
-      .to('#pre .word span', { yPercent: -110, opacity: 0, duration: first ? 0.5 : 0.3, stagger: 0.02, ease: 'power3.in' }, 0)
+      .to('#pre .word span', { yPercent: -110, opacity: 0, duration: first ? 0.35 : 0.25, stagger: 0.015, ease: 'power3.in' }, 0)
       .to('#pre .n, #pre svg', { opacity: 0, duration: 0.4 }, 0)
-      .to(mk, { scale: 1.18, duration: first ? 0.5 : 0.25, ease: 'power2.out' }, 0)
-      .to(mk, { x: dx, y: dy, scale: sc, duration: first ? 1.1 : 0.8, ease: 'expo.inOut' }, first ? 0.45 : 0.2)
-      .fromTo(pre, { '--r': '150%', '--cx': '50%', '--cy': '50%' }, { '--r': '0%', '--cx': cx + 'px', '--cy': cy + 'px', duration: first ? 1.25 : 0.9, ease: 'expo.inOut' }, first ? 0.55 : 0.25)
-      .fromTo('#build .bLayers', { scale: 1.18, filter: 'brightness(.6)' }, { scale: 1, filter: 'brightness(1)', duration: 2.2, ease: 'expo.out', clearProps: 'filter' }, first ? 0.6 : 0.3);
+      .to(mk, { scale: 1.12, duration: first ? 0.3 : 0.2, ease: 'power2.out' }, 0)
+      .to(mk, { x: dx, y: dy, scale: sc, duration: first ? 0.75 : 0.55, ease: 'expo.inOut' }, first ? 0.25 : 0.15)
+      .fromTo(pre, { '--r': '150%', '--cx': '50%', '--cy': '50%' }, { '--r': '0%', '--cx': cx + 'px', '--cy': cy + 'px', duration: first ? 0.85 : 0.6, ease: 'expo.inOut' }, first ? 0.3 : 0.18)
+      .add(() => gsap.fromTo('#build .bLayers', { scale: 1.12, filter: 'brightness(.7)' }, { scale: 1, filter: 'brightness(1)', duration: 1.6, ease: 'expo.out', clearProps: 'filter' }), first ? 0.3 : 0.18);
   });
 }
 

@@ -642,7 +642,8 @@ main>section.band::after,#rail::after,#process::after,footer::before{content:"";
 #backRail{display:none!important}
 
 /* ---- Process: photo backgrounds on each step + textured section ---- */
-#process{background:linear-gradient(180deg,rgba(18,12,9,.92),rgba(18,12,9,.86)),url(media/v3/tex/walnut.webp) center/cover;background-color:#141010}
+#process{background:#141010}
+#process.near{background:linear-gradient(180deg,rgba(18,12,9,.92),rgba(18,12,9,.86)),url(media/v3/tex/walnut.webp) center/cover;background-color:#141010}
 .steps li{position:relative;overflow:hidden;isolation:isolate;background:#1b1512;border-color:rgba(233,196,138,.22);color:#F6EEDD;justify-content:flex-end;min-height:400px}
 .steps li::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bgi) center/cover no-repeat;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .steps li::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,10,8,.35) 0%,rgba(14,10,8,.55) 40%,rgba(14,10,8,.92) 100%)}
@@ -705,10 +706,11 @@ canvas{image-rendering:high-quality}
 
 /* every content section wears the How it works background */
 #materials,#estimate,#visualise,#showroom,#faq,#enquire{position:relative;isolation:isolate;color:#F6EEDD;--ink:#F6EEDD;--bg:#17100B;--soft:#21170F;--line:rgba(233,196,138,.22);--acc:#E9C48A;
-  background:linear-gradient(180deg,rgba(18,12,9,.93),rgba(18,12,9,.87)),var(--secbg,url(media/v3/tex/walnut.webp)) center/cover;background-color:#141010}
+  background:#141010}
+#materials.near,#estimate.near,#visualise.near,#showroom.near,#faq.near,#enquire.near{background:linear-gradient(180deg,rgba(18,12,9,.93),rgba(18,12,9,.87)),var(--secbg,url(media/v3/tex/walnut.webp)) center/cover;background-color:#141010}
 #estimate{--secbg:url(media/v3/tex/charcoal.webp)}
 #showroom{--secbg:url(media/v3/tex/ivory.webp)}
-#showroom{background:linear-gradient(180deg,rgba(18,12,9,.9),rgba(18,12,9,.86)),url(media/v3/tex/ivory.webp) center/cover}
+#showroom.near{background:linear-gradient(180deg,rgba(18,12,9,.9),rgba(18,12,9,.86)),url(media/v3/tex/ivory.webp) center/cover}
 #faq{--secbg:url(media/v3/tex/charcoal.webp)}
 #materials h2,#estimate h2,#visualise h2,#showroom h2,#faq h2,#enquire h2{color:#F6EEDD}
 #materials .eyebrow,#estimate .eyebrow,#visualise .eyebrow,#showroom .eyebrow,#faq .eyebrow,#enquire .eyebrow{color:#E9C48A}
@@ -723,5 +725,8 @@ canvas{image-rendering:high-quality}
 .fGrid{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(28px,3vw,44px)}
 @media (max-width:560px){.fCta{grid-template-columns:1fr;row-gap:18px}.fCta .fMark{width:84px}}
 @media (max-width:560px){.fGrid{grid-template-columns:1fr 1fr;gap:30px 18px}.fBrand{grid-column:1/-1}.fCol:last-child{grid-column:1/-1}footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
-.vid{background:#1c140f url(assets/marble-and-gold-fluted.jpg) center/cover}
+.vid{background:#1c140f}
+#showroom.near .vid{background:#1c140f url(assets/marble-and-gold-fluted.jpg) center/cover}
 .vid video{object-fit:cover}
+#stage:not(.near) .plate,#stage:not(.near) #dMats i,#stage:not(.near) .hot .tip i{background-image:none!important}
+#rail .plate{background-image:none!important}
