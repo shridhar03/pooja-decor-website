@@ -11,9 +11,10 @@
 <meta property="og:image" content="assets/showroom-panel-wall.jpg">
 <meta name="theme-color" content="#2A1A12">
 <link rel="icon" href="assets/logo_circle_cream.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/v3/build/f0001.webp" as="image" media="(min-width: 769px)">
+<link rel="preload" href="media/v3/build-m/f0001.webp" as="image" media="(max-width: 768px)">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Pooja Decor","slogan":"Walls that speak. Spaces that inspire.","address":{"@type":"PostalAddress","addressLocality":"Belagavi","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.instagram.com/poojadecor28/"]}</script>
 </head>
@@ -21,20 +22,25 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div id="pre" aria-hidden="true">
-  <div class="mk">
-    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" /></svg>
-    <img src="assets/logo_mark_maroon_transparent.png" alt="">
+  <div class="preIn">
+    <div class="mk">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" /></svg>
+      <img src="assets/logo_mark_maroon_transparent.png" alt="">
+    </div>
+    <p class="word"><span>P</span><span>o</span><span>o</span><span>j</span><span>a</span><span>&nbsp;</span><span>D</span><span>e</span><span>c</span><span>o</span><span>r</span></p>
+    <p class="tagl">Interiors · Styling · Spaces</p>
   </div>
   <div class="n"><span id="preN">000</span></div>
 </div>
 
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
 <header id="nav" class="g">
   <a class="brand" href="#top" aria-label="Pooja Decor home">
     <span class="badge"><img src="assets/logo_mark_maroon_transparent.png" alt=""></span>
     <span><b>Pooja Decor</b><small>Interiors · Styling · Spaces</small></span>
   </a>
   <nav class="links" aria-label="Main">
-    <a data-i18n="nav.tour" href="#tour">Home tour</a><a data-i18n="nav.styles" href="#rail">Styles</a><a data-i18n="nav.materials" href="#materials">Materials</a><a data-i18n="nav.showroom" href="#showroom">Showroom</a><a data-i18n="nav.contact" href="#enquire">Contact</a>
+    <a href="#build">The hall</a><a data-i18n="nav.tour" href="#tour">Home tour</a><a data-i18n="nav.styles" href="#rail">Styles</a><a data-i18n="nav.materials" href="#materials">Materials</a><a data-i18n="nav.showroom" href="#showroom">Showroom</a><a data-i18n="nav.contact" href="#enquire">Contact</a>
     <a class="btn mag" href="#enquire">Book a visit</a>
   </nav>
   <div class="tools">
@@ -47,22 +53,60 @@
 <button id="backRail" class="pill" type="button">← Back to the rail</button>
 
 <main id="main">
-<!-- ============ THE BUNGALOW → THE INTERIOR (one 3D scene) ============ -->
-<section id="stage" aria-label="Step inside a Pooja Decor home">
-  <div class="sticky" id="top">
-    <canvas id="film" aria-hidden="true"></canvas>
+<span id="top"></span>
+<!-- ============ THE HALL: from a vacant room to a finished interior, built by scroll ============ -->
+<section id="build" aria-label="Watch a vacant hall become a finished Pooja Decor interior">
+  <div class="bPin" data-mode="evening">
+    <div class="bLayers">
+      <canvas id="bFilm" aria-hidden="true"></canvas>
+      <div class="bModeImgs" aria-hidden="true">
+        <img class="bMode" data-mode="morning" alt="" decoding="async">
+        <img class="bMode" data-mode="evening" alt="" decoding="async">
+        <img class="bMode" data-mode="night" alt="" decoding="async">
+      </div>
+      <div class="bGlows" id="bGlows" aria-hidden="true"></div>
+      <div class="bSign" id="bSign" aria-hidden="true"><i class="mark"></i><b>Pooja Decor</b></div>
+    </div>
+    <div class="bShade"></div>
+    <div class="bCopy g">
+      <p class="eyebrow" id="bKick">01 · The vacant hall</p>
+      <h1 id="bHead">Walls that speak.<br><em>Spaces that inspire.</em></h1>
+      <p class="sub" id="bSub">Scroll, and watch an empty hall become a Pooja Decor home, one layer at a time.</p>
+    </div>
+    <ol class="bSteps" id="bSteps" aria-label="Build steps"></ol>
+    <div class="bModes" id="bModes" role="group" aria-label="Lighting">
+      <button type="button" data-mode="morning" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Morning</button>
+      <button type="button" data-mode="evening" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 7v3M5.6 10.6l1.6 1.6M18.4 10.6l-1.6 1.6"/></svg>Evening</button>
+      <button type="button" data-mode="night" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Night</button>
+    </div>
+    <div class="bCue"><span>Scroll to build the hall</span><i></i></div>
+    <button class="skipIntro" id="skipIntro" type="button">Skip to the styles</button>
+  </div>
+</section>
+
+<!-- ============ HOME TOUR ============ -->
+<section id="tour" aria-label="Full-house tour" hidden tabindex="-1">
+  <div class="tPin" id="tPin">
+    <div class="tView" id="tView">
+      <img id="tImg" alt="" decoding="async">
+      <div class="tShade"></div>
+      <div class="tCard g" id="tCard" aria-live="polite"></div>
+    </div>
+    <div class="tHead g"><p class="eyebrow">Home tour</p><h2>Walk through <em>one home.</em></h2></div>
+    <button class="tPlay" id="tPlay" type="button" aria-pressed="false" aria-label="Play the tour" data-cursor="Play"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <nav class="tStops" id="tStops" aria-label="Tour chapters"></nav>
+    <div class="tBar"><i id="tBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ THE STYLE STUDIO: choose a look, the wall turns over ============ -->
+<section id="stage" aria-label="Choose an interior style">
+  <div class="sticky">
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="vignette"></div>
     <div class="fallback" aria-hidden="true"></div>
 
-    <div class="hcopy g">
-      <h1><span class="ln"><span>Walls that</span></span><span class="ln"><span>speak.</span></span><span class="ln it"><span><em>Spaces that inspire.</em></span></span></h1>
-      <p class="sub">Premium WPC, PVC and marble wall panels, designed and installed by Pooja Decor, Belagavi.</p>
-    </div>
     <div class="photo" id="photo"><img id="pImg" alt="" decoding="async"></div>
-    <div class="cue"><span data-i18n="cue">Scroll to step inside</span><i></i></div>
-    <button class="skipIntro" id="skipIntro" type="button">Skip the intro</button>
-    <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
     <!-- interior UI, appears once you are inside -->
     <div class="inUI" id="inUI">
@@ -105,21 +149,6 @@
   </div>
 </section>
 
-<!-- ============ HOME TOUR ============ -->
-<section id="tour" aria-label="Full-house tour" hidden tabindex="-1">
-  <div class="tPin" id="tPin">
-    <div class="tView" id="tView">
-      <img id="tImg" alt="" decoding="async">
-      <div class="tShade"></div>
-      <div class="tCard g" id="tCard" aria-live="polite"></div>
-    </div>
-    <div class="tHead g"><p class="eyebrow">Home tour</p><h2>Walk through <em>one home.</em></h2></div>
-    <button class="tPlay" id="tPlay" type="button" aria-pressed="false" aria-label="Play the tour" data-cursor="Play"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-    <nav class="tStops" id="tStops" aria-label="Tour chapters"></nav>
-    <div class="tBar"><i id="tBar"></i></div>
-  </div>
-</section>
-
 <!-- ============ THE RAIL ============ -->
 <section id="rail" class="dark">
   <div class="g head">
@@ -133,12 +162,26 @@
   <div class="g railNav"><button class="arr" id="rPrev" aria-label="Scroll rail left">←</button><button class="arr" id="rNext" aria-label="Scroll rail right">→</button></div>
 </section>
 
+<!-- ============ MARBLE ============ -->
+<section id="marble" aria-label="Marble feature wall">
+  <div class="mPin">
+    <img id="mWall" alt="The finished hall with a book-matched red Rosso Levanto marble feature wall framed in cream Calacatta and brass" decoding="async" loading="lazy">
+    <img id="mDetail" alt="" aria-hidden="true" decoding="async" loading="lazy">
+    <div class="mShade"></div>
+    <div class="mCopy g">
+      <div class="mA"><p class="eyebrow">Signature marble</p><h2>Red marble, <em>floor to ceiling.</em></h2><p>Book-matched Rosso Levanto, edged in cream Calacatta and polished brass. PVC marble sheets that look like stone, without the weight.</p></div>
+      <div class="mB"><p class="eyebrow">Up close</p><h2>Every vein, <em>matched by hand.</em></h2><p>We lay out the slabs with you before a single sheet is cut.</p><a class="btn mag" href="#enquire">Plan a marble wall</a></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MATERIALS ============ -->
 <section id="materials" class="g band">
   <div class="head">
     <p class="eyebrow">Materials</p>
     <h2>Every wall, <em>a statement.</em></h2>
   </div>
+  <div class="texGrid" id="texGrid"></div>
   <div class="chips filters" id="filters" role="group" aria-label="Filter materials"></div>
   <div class="grid" id="matGrid"></div>
   <ul class="usp" id="usp"></ul>

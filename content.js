@@ -133,10 +133,46 @@ window.POOJA_CONTENT = {
     { "name": "Walnut woodgrain", "cat": "WPC Fluted", "finish": "Open-grain matte", "use": "Warm, natural wall cladding", "img": "assets/walnut-woodgrain.jpg" },
     { "name": "Sample table", "cat": "Louvers", "finish": "Mixed", "use": "Touch every finish before you choose", "img": "assets/panel-samples-table.jpg" }
   ],
+  "build": {
+    "frames": {
+      "desktop": { "path": "media/v3/build/", "count": 183, "ext": "webp", "w": 1440, "h": 812, "focusX": 0.5 },
+      "mobile": { "path": "media/v3/build-m/", "count": 183, "ext": "webp", "w": 958, "h": 1080, "focusX": 0.5, "crop": { "x0": 0.30, "x1": 0.80 } }
+    },
+    "segments": [[0.06, 0.27, 0, 0.3297], [0.33, 0.53, 0.3352, 0.6648], [0.59, 0.79, 0.6703, 1]],
+    "stages": [
+      { "from": 0, "at": 0, "step": "Vacant hall", "kicker": "The vacant hall", "head": "Walls that speak.<br><em>Spaces that inspire.</em>", "sub": "Scroll, and watch an empty hall become a Pooja Decor home, one layer at a time." },
+      { "from": 0.15, "at": 0.24, "step": "Wall panels", "kicker": "Wall panels", "head": "Walnut flutes, <em>floor to ceiling.</em>", "sub": "WPC fluted panels go up dry, in days: no plaster dust, no waiting." },
+      { "from": 0.38, "at": 0.47, "step": "Ceiling", "kicker": "The ceiling", "head": "A ceiling to <em>look up to.</em>", "sub": "Coffered walnut and marble with brass inlay, and a crystal chandelier at its heart." },
+      { "from": 0.59, "at": 0.67, "step": "Lighting", "kicker": "Lighting", "head": "The lights come on, <em>one by one.</em>", "sub": "Cove light first, then the downlights, the crystal chandelier and the lamps." },
+      { "from": 0.71, "at": 0.77, "step": "Furnishing", "kicker": "Furnishing", "head": "Then it becomes <em>a home.</em>", "sub": "Sofas, stone and brass, chosen to sit perfectly against every panel." },
+      { "from": 0.81, "at": 0.86, "step": "Signature", "kicker": "Signature", "head": "Signed <em>in brass.</em>", "sub": "The Pooja Decor mark, backlit on the walnut, glows on as the room settles." },
+      { "from": 0.90, "at": 0.97, "step": "Welcome home", "kicker": "Welcome home", "head": "Welcome <em>home.</em>", "sub": "See the same hall by morning, evening and night." }
+    ],
+    "lampsFrom": 0.645, "lampsTo": 0.78, "signFrom": 0.815, "modesFrom": 0.9,
+    "sign": { "x": 0.46, "y": 0.395, "w": 0.17 },
+    "lamps": [
+      { "x": 0.21, "y": 0.078, "kind": "dl", "size": 0.8 }, { "x": 0.78, "y": 0.078, "kind": "dl", "size": 0.8 },
+      { "x": 0.375, "y": 0.18, "kind": "dl", "size": 0.7 }, { "x": 0.44, "y": 0.18, "kind": "dl", "size": 0.7 }, { "x": 0.63, "y": 0.18, "kind": "dl", "size": 0.7 }, { "x": 0.69, "y": 0.18, "kind": "dl", "size": 0.7 },
+      { "x": 0.50, "y": 0.11, "kind": "ch", "size": 1.3 }, { "x": 0.454, "y": 0.21, "kind": "ch", "size": 1.1 }, { "x": 0.546, "y": 0.16, "kind": "ch", "size": 1.1 }, { "x": 0.50, "y": 0.28, "kind": "ch", "size": 1.4 },
+      { "x": 0.028, "y": 0.66, "kind": "lp", "size": 1.0 }, { "x": 0.276, "y": 0.63, "kind": "lp", "size": 1.0 }, { "x": 0.255, "y": 0.58, "kind": "lp", "size": 1.2 }
+    ],
+    "modes": {
+      "morning": { "img": "media/v3/web/morning.webp", "imgMobile": "media/v3/web/m/morning.webp" },
+      "evening": { "img": "media/v3/web/evening.webp", "imgMobile": "media/v3/web/m/evening.webp" },
+      "night": { "img": "media/v3/web/night.webp", "imgMobile": "media/v3/web/m/night.webp" }
+    }
+  },
+  "marble": { "img": "media/v3/web/marble.webp", "imgMobile": "media/v3/web/m/marble.webp", "detail": "media/v3/tex/marble.webp" },
+  "textures": [
+    { "name": "Walnut fluted", "note": "WPC panels with a brass inlay", "img": "media/v3/tex/walnut.webp" },
+    { "name": "Rosso and Calacatta", "note": "PVC marble sheets, book-matched", "img": "media/v3/tex/marble.webp" },
+    { "name": "Charcoal and stone", "note": "Louvers with a lit brass seam", "img": "media/v3/tex/charcoal.webp" },
+    { "name": "Ivory channel", "note": "Upholstered panel and light oak", "img": "media/v3/tex/ivory.webp" }
+  ],
   "hero": {
     "doorFocus": { "x": 0.5, "y": 0.56 },
     "frameSplit": 122,
-    "frames": { "desktop": { "path": "media/frames/hero/", "count": 314, "ext": "webp", "prefix": "f", "digits": 4 }, "mobile": { "path": "media/frames/hero-m/", "count": 314, "ext": "webp", "prefix": "f", "digits": 4 } },
+    "frames": null,
     "scrubVideo": "",
     "poster": { "day": "media/web/bungalow.webp", "night": "", "dayMobile": "media/web/m/bungalow.webp", "nightMobile": "" },
     "nightFrom": "18:45",

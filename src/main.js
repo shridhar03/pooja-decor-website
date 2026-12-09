@@ -1,5 +1,7 @@
 // Pooja Decor — page choreography: preloader, smooth scroll, the stage, rails, sections, enquiry.
-import { Film, louver, coverRect } from './film.js';
+import { louver, coverRect } from './film.js';
+import { initBuild } from './build.js';
+import { initRich } from './rich.js';
 import { initTour } from './tour.js';
 import { initExtras, track as trackEvent } from './extras.js';
 
@@ -17,8 +19,7 @@ const mobile = matchMedia('(max-width: 768px)').matches || matchMedia('(pointer:
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const B = C.business;
 const H = C.hero || {};
-const FR = (mobile && H.frames?.mobile?.count ? H.frames.mobile : H.frames?.desktop) || {};
-let filmMode = FR.count > 0; // photoreal hero: a scroll-scrubbed film, then real photographs
+let filmMode = true; // photoreal: the style studio shows real photographs; the 3D room loads only on request
 const still = (s) => (mobile && s.media?.stillMobile) || s.media?.still || '';
 const price = (s) => (s.priceFrom ? `From ₹ ${esc(s.priceFrom)} / sq ft` : 'Rate shared after a free site visit');
 
@@ -179,10 +180,9 @@ function pullOff(h, i) {
   }).to(f, { opacity: 0, duration: 0.9, ease: 'power2.out', delay: 0.15, onComplete: () => { f.remove(); flipping = false; $('#backRail').classList.add('on'); } });
 }
 function jumpInside() {
-  const st = $('#stage'); const y = st.offsetTop + st.offsetHeight - innerHeight - 4;
+  const st = $('#stage'); const y = st.offsetTop;
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
-  if (stage && (!filmMode || free3d)) stage.jumpTo(1);
-  if (film) { film.p = film.sp = 1; film.draw(true); }
+  if (stage && free3d) stage.jumpTo(1);
   ScrollTrigger.update();
 }
 $('#backRail').addEventListener('click', () => { $('#backRail').classList.remove('on'); scrollTo('#rail'); });
@@ -345,8 +345,8 @@ if (fine && !reduced) {
 /* ---------------- section reveals + process pin ---------------- */
 function reveals() {
   if (reduced) return;
-  $$('main section:not(#stage) h2').forEach((h) => gsap.from(h, { y: 60, opacity: 0, duration: 1.4, scrollTrigger: { trigger: h, start: 'top 88%' } }));
-  $$('main section:not(#stage) .eyebrow').forEach((h) => gsap.from(h, { y: 16, opacity: 0, duration: 1, scrollTrigger: { trigger: h, start: 'top 90%' } }));
+  $$('main section:not(#stage):not(#build):not(#marble) h2').forEach((h) => gsap.from(h, { y: 60, opacity: 0, duration: 1.4, scrollTrigger: { trigger: h, start: 'top 88%' } }));
+  $$('main section:not(#stage):not(#build):not(#tour):not(#marble) .eyebrow').forEach((h) => gsap.from(h, { y: 16, opacity: 0, duration: 1, scrollTrigger: { trigger: h, start: 'top 90%' } }));
   gsap.from('#railTrack .hang', { y: -80, opacity: 0, duration: 1.6, stagger: 0.12, scrollTrigger: { trigger: '#railWrap', start: 'top 80%' },
     onComplete: () => $$('#railTrack .hang').forEach((h, k) => railP.push(k, (k % 2 ? 1 : -1) * 0.15)) });
   gsap.from('.tile', { y: 50, opacity: 0, duration: 1.3, stagger: 0.07, scrollTrigger: { trigger: '#matGrid', start: 'top 85%' } });
@@ -361,11 +361,8 @@ function reveals() {
 }
 
 /* ---------------- the stage ---------------- */
-const hcopy = $('.hcopy'), cue = $('.cue'), nav = $('#nav'), sticky = $('.sticky');
+const nav = $('#nav'), sticky = $('#stage .sticky');
 function stageUI(p) {
-  hcopy.style.opacity = 1 - smooth(0.0, 0.12, p);
-  hcopy.style.transform = `translate3d(${(-smooth(0, 0.15, p) * 140).toFixed(1)}px,0,0)`;
-  cue.style.opacity = 1 - smooth(0.01, 0.06, p);
   sticky.style.setProperty('--vig', (1 - smooth(0.55, 0.85, p)).toFixed(3));
   const inside = p > 0.84;
   if (inside !== inUI.classList.contains('on')) inUI.classList.toggle('on', inside);
@@ -385,10 +382,9 @@ function placePhotoHots() {
 }
 if (filmMode) { pImg.addEventListener('load', () => placePhotoHots()); addEventListener('resize', () => placePhotoHots()); }
 let stageP = 0;
-ScrollTrigger.create({ trigger: '#stage', start: 'top top', end: 'bottom bottom',
-  onUpdate: (s) => { stageP = s.progress; if (free3d && s.progress < 0.8) freeBtn.click(); if (film) { film.setProgress(s.progress / 0.82); if (!free3d) stageUI(s.progress); } else if (stage) stage.setProgress(s.progress); else stageUI(s.progress > 0.5 ? 1 : 0); if (s.progress < 0.7) $('#backRail').classList.remove('on'); },
-  onToggle: (s) => { if (stage) stage.visible = s.isActive && (!filmMode || free3d); if (film) film.visible = s.isActive; } });
-ScrollTrigger.create({ trigger: '#stage', start: 'bottom 80px', onEnter: () => nav.classList.add('solid'), onLeaveBack: () => nav.classList.remove('solid') });
+stageP = 1;
+ScrollTrigger.create({ trigger: '#stage', start: 'top bottom', end: 'bottom top',
+  onToggle: (s) => { if (stage) stage.visible = s.isActive && free3d; } });
 ScrollTrigger.create({ trigger: '#rail', start: 'top center', onEnter: () => $('#backRail').classList.remove('on') });
 const vid = $('.vid video'); if (reduced) { vid.removeAttribute('autoplay'); vid.pause(); }
 
@@ -421,59 +417,57 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
 const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])];
 (async function boot() {
-  goal = 18;
-  await Promise.race([document.fonts?.ready, wait(900)]);
-  let done = 0; await Promise.race([wait(filmMode ? 1200 : 4000), Promise.all(imgs.map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = () => { done++; goal = 18 + (done / imgs.length) * 22; r(); }; im.src = src; })))]);
-  await frame();
-  if (filmMode) {
-    document.documentElement.classList.add('filmMode');
-    film = new Film($('#film'), { path: FR.path, count: FR.count, ext: FR.ext || 'jpg', prefix: FR.prefix ?? 'f', digits: FR.digits || 4, focus: H.doorFocus, onProgress: (x) => { goal = 40 + x * 45; } });
-    film.visible = true;
-    photoSrc = still(S[0]); pImg.src = photoSrc;
-    // show the page as soon as the first frame is in; the rest stream in behind it
-    await Promise.race([film.load(0).then(() => { goal = 85; }), wait(6000)]);
-    film.preload(1);
-    await new Promise((r) => { if (pImg.complete) r(); else { pImg.addEventListener('load', r, { once: true }); pImg.addEventListener('error', r, { once: true }); } });
-  }
-  if (filmMode && !film.frames.some((f) => f && f.ok)) { // the film's files are not here: fall back to the 3D walk-through
-    console.warn('Hero film frames not found, using the 3D scene');
-    filmMode = false; film = null; document.documentElement.classList.remove('filmMode'); freeBtn.hidden = true; photo.classList.remove('on');
-  }
-  if (filmMode) {
-    snaps = S.map((s) => (s.media?.stillMobile || s.media?.still || s.swatch));
-    film.draw(true);
-    gsap.ticker.add((t, dtMs) => { if (film.visible) film.tick(Math.min(0.1, dtMs / 1000)); });
-  } else {
-    try {
-      const Stage = await loadStage();
-      stage = new Stage($('#gl'), C, { mobile, reduced, onProgress: (x) => { goal = 40 + x * 45; } });
-      await frame();
-      snaps = S.map((_, i) => stage.snapshot(i));
-      stage.listeners.push(stageUI);
-    } catch (err) {
-      console.warn('WebGL unavailable, using the photo fallback', err);
-      document.documentElement.classList.add('nogl'); stage = null;
-    }
-  }
-  $('#miniStyles').innerHTML = snaps.map((u, i) => `<img src="${u}" alt="${esc(S[i].name)}">`).join('');
-  fillStyle(0); setStyle(0, { instant: true }); syncSummary();
+  const firstVisit = (() => { try { const v = sessionStorage.getItem('pd-intro'); sessionStorage.setItem('pd-intro', '1'); return !v; } catch (_) { return true; } })();
+  if (!firstVisit) document.documentElement.classList.add('quickIntro');
+  goal = 12;
+  await Promise.race([document.fonts?.ready, wait(700)]);
+  document.documentElement.classList.add('filmMode');
+  photoSrc = still(S[0]); pImg.loading = 'lazy'; pImg.src = photoSrc; photo.classList.add('on');
   const api = {
-    C, S, mobile, reduced, waLink, scrollTo, jumpInside, setStyle, getCur: () => cur,
+    C, S, mobile, reduced, waLink, scrollTo, jumpInside, setStyle, getCur: () => cur, track: trackEvent,
     onStyle: (fn) => styleFns.push(fn), onStage: (fn) => stageFns.push(fn),
     refresh: () => syncSummary(), setLighting: () => {},
   };
+  let build = null;
+  try { build = initBuild(api); } catch (err) { console.warn('build', err); }
+  if (build) await Promise.race([build.ready((x) => { goal = 30 + x * 60; }), wait(6000)]);
+  goal = 90;
+  snaps = S.map((s) => (s.media?.stillMobile || s.media?.still || s.swatch));
+  $('#miniStyles').innerHTML = snaps.map((u, i) => `<img loading="lazy" src="${u}" alt="${esc(S[i].name)}">`).join('');
+  fillStyle(0); setStyle(0, { instant: true }); syncSummary();
+  stageUI(1);
   try { extras = initExtras(api); } catch (err) { console.warn('extras', err); }
   try { initTour(api); } catch (err) { console.warn('tour', err); }
+  try { initRich(api); } catch (err) { console.warn('rich', err); }
   syncSummary();
   reveals();
-  goal = 100; await wait(reduced ? 200 : 900);
-  if (stage) { stage.start(); }
-  $('#pre').classList.add('out');
+  goal = 100; await wait(reduced ? 150 : firstVisit ? 700 : 250);
   gsap.ticker.remove(counter);
-  setTimeout(() => $('#pre').remove(), 1400);
+  await logoMorph(firstVisit);
   if (lenis) lenis.start();
-  if (!reduced) gsap.from('.hcopy .ln>span', { yPercent: 110, duration: 1.6, stagger: 0.12, delay: 0.45 });
-  if (!reduced) gsap.from('.hcopy .sub, #nav', { opacity: 0, y: 16, duration: 1.4, delay: 0.9, stagger: 0.1 });
+  build?.intro();
+  if (!reduced) gsap.from('#nav .links, #nav .tools', { opacity: 0, y: -16, duration: 1.2, delay: 0.1, stagger: 0.08 });
   ScrollTrigger.refresh();
 })();
+
+/* ---------------- the logo loads, scales and morphs into the page ---------------- */
+function logoMorph(first) {
+  const pre = $('#pre'), mk = $('.mk', pre), badge = $('#nav .badge');
+  const finish = () => { pre.style.display = 'none'; document.documentElement.classList.add('ready'); };
+  if (reduced || !badge) { pre.classList.add('out'); return wait(500).then(finish); }
+  const a = mk.getBoundingClientRect(), b = badge.getBoundingClientRect();
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), sc = b.width / a.width;
+  const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+  badge.style.opacity = 0;
+  return new Promise((res) => {
+    gsap.timeline({ onComplete: () => { badge.style.opacity = ''; finish(); res(); } })
+      .to('#pre .word span', { yPercent: -110, opacity: 0, duration: first ? 0.5 : 0.3, stagger: 0.02, ease: 'power3.in' }, 0)
+      .to('#pre .n, #pre svg', { opacity: 0, duration: 0.4 }, 0)
+      .to(mk, { scale: 1.18, duration: first ? 0.5 : 0.25, ease: 'power2.out' }, 0)
+      .to(mk, { x: dx, y: dy, scale: sc, duration: first ? 1.1 : 0.8, ease: 'expo.inOut' }, first ? 0.45 : 0.2)
+      .fromTo(pre, { '--r': '150%', '--cx': '50%', '--cy': '50%' }, { '--r': '0%', '--cx': cx + 'px', '--cy': cy + 'px', duration: first ? 1.25 : 0.9, ease: 'expo.inOut' }, first ? 0.55 : 0.25)
+      .fromTo('#build .bLayers', { scale: 1.18, filter: 'brightness(.6)' }, { scale: 1, filter: 'brightness(1)', duration: 2.2, ease: 'expo.out', clearProps: 'filter' }, first ? 0.6 : 0.3);
+  });
+}
+
 }
