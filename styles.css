@@ -537,12 +537,11 @@ footer a{color:inherit}
 .bPin[data-mode=morning].modes .glow{opacity:0;transition:opacity .8s}
 .bPin[data-mode=night].modes .glow{opacity:calc(var(--on,0) * .8)}
 .bSign{position:absolute;container-type:inline-size;display:flex;flex-direction:column;align-items:center;gap:4cqw;opacity:var(--sign,0);transform:translateY(calc((1 - var(--sign,0)) * 10px));pointer-events:none}
-.bSign .mark{display:block;width:42%;aspect-ratio:365/398;background:linear-gradient(160deg,#F7DFA6 0%,#C99A52 38%,#8E6330 62%,#E8C27C 100%);-webkit-mask:url(assets/logo_mark_cream_transparent.png) center/contain no-repeat;mask:url(assets/logo_mark_cream_transparent.png) center/contain no-repeat}
-.bSign b{font:500 11.5cqw/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#F7DFA6,#B8863F);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bSign.lit{filter:drop-shadow(0 0 calc(var(--sign,0) * 2cqw) rgba(255,214,140,.85)) drop-shadow(0 0 calc(var(--sign,0) * 8cqw) rgba(255,170,80,.45))}
-.bSign.lit::before{content:"";position:absolute;inset:-30% -20%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,110,calc(var(--sign,0) * .28)),transparent);mix-blend-mode:screen}
-.bPin[data-mode=morning].modes .bSign{filter:none}
-.bPin[data-mode=night].modes .bSign.lit{filter:drop-shadow(0 0 3cqw rgba(255,214,140,1)) drop-shadow(0 0 12cqw rgba(255,170,80,.6))}
+.bSign .mark{display:block;width:42%;aspect-ratio:365/398;background:linear-gradient(165deg,#FFF1C9 0%,#E9C27A 30%,#B8873F 55%,#F3D58E 78%,#C99A52 100%);-webkit-mask:url(assets/logo_mark_hd.png) center/contain no-repeat;mask:url(assets/logo_mark_hd.png) center/contain no-repeat}
+.bSign b{font:500 11.5cqw/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#FFF1C9,#D9AE62 55%,#B8863F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bSign.lit{filter:drop-shadow(0 1px 0 rgba(40,20,6,.55)) drop-shadow(0 0 .5cqw rgba(255,222,160,calc(var(--sign,0) * .75))) drop-shadow(0 0 2.2cqw rgba(255,180,90,calc(var(--sign,0) * .22)))}
+.bPin[data-mode=morning].modes .bSign{filter:drop-shadow(0 1px 1px rgba(40,20,6,.5))}
+.bPin[data-mode=night].modes .bSign.lit{filter:drop-shadow(0 1px 0 rgba(40,20,6,.6)) drop-shadow(0 0 .6cqw rgba(255,222,160,.9)) drop-shadow(0 0 3cqw rgba(255,180,90,.3))}
 .bShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,8,7,var(--shade)) 0%,rgba(12,8,7,calc(var(--shade) * .5)) 30%,transparent 55%),linear-gradient(0deg,rgba(12,8,7,.6),transparent 30%),linear-gradient(180deg,rgba(12,8,7,.5),transparent 18%)}
 .bCopy{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;max-width:min(720px,58vw);z-index:3;pointer-events:none;text-shadow:0 2px 30px rgba(12,8,7,.5)}
 .bCopy .eyebrow{color:#E9C48A}
@@ -616,3 +615,25 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 @media (prefers-reduced-motion:reduce){.bCue i{animation:none}#pre .word span{animation:none;transform:none}#pre .tagl{animation:none;opacity:1}}
 .bCue span{white-space:nowrap}
 @media (max-width:768px){#build .skipIntro{display:none}}
+
+/* ===================== PD mark on every section ===================== */
+:root{--pd-mark:url(assets/logo_mark_hd.png)}
+.eyebrow{display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";flex:none;width:15px;height:16px;background:currentColor;-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat;opacity:.95}
+#pre .eyebrow::before,.tCard .eyebrow::before,#bKick::before{width:13px;height:14px}
+main>section{position:relative}
+main>section.band::after,#rail::after,#process::after,footer::before{content:"";position:absolute;pointer-events:none;right:max(3vw,12px);top:clamp(28px,4vw,56px);width:clamp(54px,6vw,84px);aspect-ratio:365/398;background:linear-gradient(165deg,#F3D58E,#B8873F);-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat;opacity:.14;z-index:0}
+#stage .sticky::after,#tour .tPin::after,#marble .mPin::after{content:"";position:absolute;pointer-events:none;z-index:6;right:max(4vw,16px);bottom:calc(30px + env(safe-area-inset-bottom,0px));width:34px;aspect-ratio:365/398;background:linear-gradient(165deg,#FFF1C9,#C99A52);-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat;opacity:.55;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+#tour .tPin::after{bottom:auto;top:calc(104px + env(safe-area-inset-top,0px))}
+#stage .sticky::after{bottom:auto;top:calc(92px + env(safe-area-inset-top,0px));right:auto;left:50%;transform:translateX(-50%)}
+@media (max-width:768px){#stage .sticky::after{display:none}main>section.band::after,#rail::after,#process::after,footer::before{width:44px;opacity:.12}}
+
+/* ---- Crisp header logo: no blur halo, HD mark, brass ring ---- */
+#nav .brand .badge{box-shadow:0 0 0 1.5px #B8925A;background:#F6EEDD}
+#nav .brand .badge img{display:none}
+#nav .brand .badge::before{content:"";width:31px;height:34px;background:linear-gradient(160deg,#6B1C21,#4A1013);-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat}
+#nav:not(.solid) .brand b,#nav:not(.solid) .brand small{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+#nav .brand b,#nav .brand small{-webkit-font-smoothing:antialiased}
+@media (max-width:420px){#nav .brand .badge::before{width:26px;height:28px}}
+.fLogo .badge img{display:none}
+.fLogo .badge::before{content:"";width:42px;height:46px;background:linear-gradient(160deg,#6B1C21,#4A1013);-webkit-mask:var(--pd-mark) center/contain no-repeat;mask:var(--pd-mark) center/contain no-repeat}
