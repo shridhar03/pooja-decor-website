@@ -40,7 +40,7 @@ window.POOJA_CONTENT = {
     },
     {
       "id": "marble",
-      "media": { "still": "media/v3/web/hall-marble.webp", "stillMobile": "media/v3/web/m/hall-marble.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a white Statuario marble-look wall and brushed-gold strips" },
+      "media": { "still": "media/v3/web/hall-marble.webp?v=2", "stillMobile": "media/v3/web/m/hall-marble.webp?v=2", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with a white Statuario marble-look wall and brushed-gold strips" },
       "hotspotPos": [[0.6, 0.42], [0.5, 0.08], [0.55, 0.86], [0.38, 0.5]],
       "name": "Italian Marble Luxe",
       "headline": "Marble,",
@@ -67,7 +67,7 @@ window.POOJA_CONTENT = {
     },
     {
       "id": "charcoal",
-      "media": { "still": "media/v3/web/hall-charcoal.webp", "stillMobile": "media/v3/web/m/hall-charcoal.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with charcoal louver panels and a dark stone-look slab" },
+      "media": { "still": "media/v3/web/hall-charcoal.webp?v=2", "stillMobile": "media/v3/web/m/hall-charcoal.webp?v=2", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Living room with charcoal louver panels and a dark stone-look slab" },
       "hotspotPos": [[0.6, 0.42], [0.5, 0.08], [0.55, 0.86], [0.38, 0.5]],
       "name": "Charcoal Noir",
       "headline": "Drama,",
@@ -94,7 +94,7 @@ window.POOJA_CONTENT = {
     },
     {
       "id": "ivory",
-      "media": { "still": "media/v3/web/hall-ivory.webp", "stillMobile": "media/v3/web/m/hall-ivory.webp", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Japandi living room with ivory fluted panels and light-oak slats" },
+      "media": { "still": "media/v3/web/hall-ivory.webp?v=2", "stillMobile": "media/v3/web/m/hall-ivory.webp?v=2", "day": "", "evening": "", "before": "", "loop": "", "macro": "", "alt": "Japandi living room with ivory fluted panels and light-oak slats" },
       "hotspotPos": [[0.6, 0.42], [0.5, 0.08], [0.55, 0.86], [0.38, 0.5]],
       "name": "Ivory Calm",
       "headline": "Quiet,",

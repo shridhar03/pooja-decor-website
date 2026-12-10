@@ -2,7 +2,7 @@
 // Pages: always the network first, so every visit gets the newest version (the cache is only a fallback offline).
 // Scripts and styles carry a ?v= stamp, so a new stamp is a new file.
 // Images, video, fonts and frames: served from the cache instantly and refreshed in the background.
-const CACHE = 'pd-202612100131';
+const CACHE = 'pd-202612100141';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
