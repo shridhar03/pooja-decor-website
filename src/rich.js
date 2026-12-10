@@ -29,7 +29,6 @@ export function initRich(api) {
       <figcaption><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(t.name)}</b><small>${esc(t.note)}</small></figcaption></figure>`).join('');
     lazyImgs(tg);
     if (!reduced) {
-      gsap.from('.tex', { y: 70, opacity: 0, rotateX: 14, duration: 1.4, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: tg, start: 'top 85%' } });
       $$('.tex img').forEach((im) => gsap.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: im.closest('.tex'), start: 'top bottom', end: 'bottom top', scrub: true } }));
       if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         $$('.tex').forEach((c) => {

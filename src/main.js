@@ -6,6 +6,7 @@ import { initTour } from './tour.js';
 import { initWalk } from './walk.js';
 import { initExtras, track as trackEvent } from './extras.js';
 import { lazyImgs } from './lazy.js';
+import { initMotion } from './motion.js';
 
 {
 const C = window.POOJA_CONTENT;
@@ -354,7 +355,7 @@ function reveals() {
     onComplete: () => $$('#railTrack .hang').forEach((h, k) => railP.push(k, (k % 2 ? 1 : -1) * 0.15)) });
   gsap.fromTo('.vid video', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#showroom', start: 'top bottom', end: 'bottom top', scrub: true } });
   // every content section slides its cards in sideways with the scroll, like How it works
-  [['#texGrid .tex', '#texGrid'], ['#matGrid .tile', '#matGrid'], ['.usp li', '#usp'], ['#estimate .estIn > *', '#estimate'], ['#estimate .estOut', '#estimate'],
+  [['.usp li', '#usp'], ['#estimate .estIn > *', '#estimate'], ['#estimate .estOut', '#estimate'],
    ['#visualise .vis > *', '#visualise'], ['#showroom .split > *', '#showroom'], ['#faqs > *', '#faq'], ['#enquire form > *', '#enquire']].forEach(([sel, trig], n) => {
     const els = $$(sel); if (!els.length || !$(trig)) return;
     gsap.fromTo(els, { x: n % 2 ? -90 : 90, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', stagger: 0.08,
@@ -463,6 +464,7 @@ const imgs = [...new Set([...S.map((s) => s.swatch), ...S.map((s) => s.panel)])]
   try { extras = initExtras(api); } catch (err) { console.warn('extras', err); }
   try { if (!(C.tour?.walk && initWalk(api))) initTour(api); } catch (err) { console.warn('tour', err); }
   try { initRich(api); } catch (err) { console.warn('rich', err); }
+  try { initMotion(); } catch (err) { console.warn('motion', err); }
   syncSummary();
   reveals();
   goal = 100; if (firstVisit) await wait(reduced ? 40 : 80);

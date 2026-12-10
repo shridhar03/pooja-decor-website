@@ -802,3 +802,11 @@ body.menuOpen{overflow:hidden}
 #visualise{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
 @media (max-width:420px){.brand b{font-size:17px}.brand .badge{width:34px;height:34px}#nav .links .btn{padding:0 11px;font-size:12px;min-height:36px}#nav{gap:6px}}
 #menuBtn[aria-expanded="true"] svg path{d:path("M6 6l12 12M18 6L6 18")}
+
+/* ===== vertical blinds reveal ===== */
+.tile .ph{position:relative}
+.blinds{position:absolute;inset:0;z-index:3;display:flex;pointer-events:none;perspective:1100px}
+.blinds i{flex:1 1 0;height:100%;background:linear-gradient(90deg,#1b130d,#2c1f15 45%,#3a2a1c 55%,#1b130d);box-shadow:inset -1px 0 0 rgba(233,196,138,.28);transform-origin:0% 50%;will-change:transform;backface-visibility:hidden}
+@media (prefers-reduced-motion:reduce){.blinds{display:none}}
+.tile .cap{z-index:4}
+@media (max-width:560px){#tStops{gap:0!important;justify-content:flex-start;padding:0 72px 0 8px}#tStops button{min-width:28px;padding-left:6px;padding-right:6px}}
