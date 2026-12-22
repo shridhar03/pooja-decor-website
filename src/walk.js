@@ -113,7 +113,7 @@ export function initWalk(api) {
     const b = e.target.closest('.tStop'); if (!b) return;
     const k = +b.dataset.k, y = st.start + (st.end - st.start) * Math.min(0.999, at[k] + 0.012);
     start(); api.track?.('tour_chapter', { k });
-    if (window.lenis) window.lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: 'smooth' });
+    if (api?.scrollTo) api.scrollTo(y, { duration: 1.4 }); else window.scrollTo({ top: y, behavior: 'smooth' });
   });
   return { st, film };
 }
