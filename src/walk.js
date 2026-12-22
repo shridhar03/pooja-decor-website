@@ -30,6 +30,11 @@ export function initWalk(api) {
   const still = (o) => (mobile && o.imgMobile) || o.img;
   A.dataset.src = still(W.bedroom); B.dataset.src = still(W.whole);
   A.alt = W.bedroom.alt || ''; B.alt = W.whole.alt || '';
+  // ceiling looks: stills that tilt in over the walk, then hand back
+  const CL = (W.ceilings || []).map((c) => {
+    const im = document.createElement('img'); im.className = 'wStill wC'; im.alt = c.alt || ''; im.decoding = 'async';
+    im.dataset.src = still(c); frame.appendChild(im); return { c, im };
+  });
 
   const film = new Film(cvs, { path: F.path, count: F.count, ext: 'webp' });
   film.resize = function () { // size by layout, not by the shrink transform
@@ -43,7 +48,7 @@ export function initWalk(api) {
     if (started) return; started = true;
     film.load(0).then(() => film.draw(true));
     film.preload(1);
-    [A, B].forEach((im) => { im.src = im.dataset.src; });
+    [A, B, ...CL.map((x) => x.im)].forEach((im) => { im.src = im.dataset.src; });
   };
   // begin streaming frames a screen before the tour arrives
   new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { start(); io.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec);
@@ -83,6 +88,11 @@ export function initWalk(api) {
     A.style.opacity = a.toFixed(3); B.style.opacity = b.toFixed(3);
     A.style.transform = `scale(${(1.08 - 0.08 * seg(p, P.filmEnd, P.wholeIn)).toFixed(4)})`;
     B.style.transform = `scale(${(1.06 - 0.06 * seg(p, P.bedOut, P.shrink)).toFixed(4)})`;
+    CL.forEach(({ c, im }) => {
+      const up = ease(seg(p, c.in0, c.in1)), down = ease(seg(p, c.out0, c.out1)), o = up * (1 - down);
+      im.style.opacity = o.toFixed(3);
+      im.style.transform = `translate3d(0,${((1 - up) * -14 + down * -8).toFixed(2)}%,0) scale(${(1.12 - 0.1 * seg(p, c.in0, c.out1)).toFixed(4)})`;
+    });
     // chapter
     let k = 0; for (let j = 0; j < n; j++) if (p >= at[j] - 0.004) k = j;
     showCard(k);

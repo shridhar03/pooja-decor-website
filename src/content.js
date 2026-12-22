@@ -145,10 +145,12 @@ window.POOJA_CONTENT = {
       { "from": 0.38, "at": 0.47, "step": "Ceiling", "kicker": "The ceiling", "head": "A ceiling to <em>look up to.</em>", "sub": "Coffered walnut and marble with brass inlay, and a crystal chandelier at its heart." },
       { "from": 0.59, "at": 0.67, "step": "Lighting", "kicker": "Lighting", "head": "The lights come on, <em>one by one.</em>", "sub": "Cove light first, then the downlights, the crystal chandelier and the lamps." },
       { "from": 0.715, "at": 0.77, "step": "Furnishing", "kicker": "Furnishing", "head": "Then it becomes <em>a home.</em>", "sub": "Sofas, stone and brass, chosen to sit perfectly against every panel." },
-      { "from": 0.81, "at": 0.86, "step": "Signature", "kicker": "Signature", "head": "Signed <em>in brass.</em>", "sub": "The Pooja Decor mark, backlit on the walnut, glows on as the room settles." },
-      { "from": 0.90, "at": 0.97, "step": "Welcome home", "kicker": "Welcome home", "head": "Welcome <em>home.</em>", "sub": "See the same hall by morning, evening and night." }
+      { "from": 0.80, "at": 0.83, "step": "Signature", "kicker": "Signature", "head": "Signed <em>in brass.</em>", "sub": "The Pooja Decor mark, backlit on the walnut, glows on as the room settles." },
+      { "from": 0.855, "at": 0.895, "step": "Look up", "kicker": "Look up", "head": "Now, <em>look up.</em>", "sub": "Coffered walnut with brass trim and a warm cove glow, crowned by crystal chandeliers." },
+      { "from": 0.945, "at": 0.985, "step": "Welcome home", "kicker": "Welcome home", "head": "Welcome <em>home.</em>", "sub": "See the same hall by morning, evening and night." }
     ],
-    "lampsFrom": 0.62, "lampsTo": 0.72, "signFrom": 0.815, "modesFrom": 0.9, "defaultMode": "night",
+    "lampsFrom": 0.62, "lampsTo": 0.72, "signFrom": 0.80, "modesFrom": 0.945,
+    "ceiling": { "img": "media/v3/web/ceiling-hall.webp", "imgMobile": "media/v3/web/m/ceiling-hall.webp", "load": 0.6, "in0": 0.855, "in1": 0.885, "out0": 0.925, "out1": 0.95 }, "defaultMode": "night",
     "sign": { "x": 0.46, "y": 0.395, "w": 0.17 },
     "lamps": [
       { "x": 0.21, "y": 0.078, "kind": "dl", "size": 0.8 }, { "x": 0.78, "y": 0.078, "kind": "dl", "size": 0.8 },
@@ -187,15 +189,21 @@ window.POOJA_CONTENT = {
       "mobile": { "path": "media/v3/walk-m/", "count": 250 },
       "phases": { "grow": 0.07, "filmEnd": 0.72, "bedIn": 0.77, "bedOut": 0.84, "wholeIn": 0.89, "shrink": 0.92 },
       "bedroom": { "img": "media/web/tour-bedroom.webp", "imgMobile": "media/web/m/tour-bedroom.webp", "alt": "Master bedroom with a walnut fluted headboard wall" },
+      "ceilings": [
+        { "img": "media/v3/web/ceiling-tour-hall.webp", "imgMobile": "media/v3/web/m/ceiling-tour-hall.webp", "alt": "Looking up at the hall ceiling: walnut slat inlay, brass trim and a cove glow", "in0": 0.272, "in1": 0.30, "out0": 0.335, "out1": 0.355 },
+        { "img": "media/v3/web/ceiling-bedroom.webp", "imgMobile": "media/v3/web/m/ceiling-bedroom.webp", "alt": "Looking up at the bedroom ceiling: walnut fluted inset and warm cove light", "in0": 0.795, "in1": 0.815, "out0": 0.84, "out1": 0.86 }
+      ],
       "whole": { "img": "media/web/tour-cutaway.webp", "imgMobile": "media/web/m/tour-cutaway.webp", "alt": "Cutaway view of the whole bungalow, room by room" }
     },
     "stops": [
       { "short": "Arrive", "frame": 0, "title": "The front door", "eyebrow": "Exterior", "text": "A walnut fluted pivot door framed in Kota stone, with brass lanterns either side. The first wall your guests touch.", "panels": "Walnut fluted cladding, brass pulls", "img": "media/web/bungalow.webp", "imgMobile": "media/web/m/bungalow.webp", "alt": "Bungalow at golden hour with a walnut fluted double door" },
       { "short": "Hall", "frame": 70, "title": "The hall", "eyebrow": "Ground floor", "text": "A double-height feature wall in walnut flutes, washed by a warm cove light from above.", "panels": "Walnut fluted WPC, charcoal grooves, cove LED", "img": "media/web/living-walnut.webp", "imgMobile": "media/web/m/living-walnut.webp", "videos": ["media/hero-approach.mp4", "media/hero-door-open.mp4"], "alt": "Living room with a walnut fluted feature wall" },
+      { "short": "Hall ceiling", "at": 0.282, "title": "Look up: the hall ceiling", "eyebrow": "Ceiling", "text": "A tray ceiling with a walnut slat inlay, framed in brass and washed by a warm hidden cove.", "panels": "Walnut slat ceiling panels, brass trim, cove LED" },
       { "short": "Dining", "frame": 115, "title": "The dining room", "eyebrow": "Ground floor", "text": "Through the archway, a long table under a panelled wall that carries the walnut through.", "panels": "Walnut fluted WPC, brass profile strips", "img": "media/web/tour-dining.webp", "imgMobile": "media/web/m/tour-dining.webp", "video": "media/tour-1-dining.mp4", "alt": "Dining room with a long table and a panelled wall" },
       { "short": "Kitchen", "frame": 165, "title": "The kitchen", "eyebrow": "Ground floor", "text": "A charcoal fluted island and warm pendants. Panels wipe clean and shrug off steam.", "panels": "Charcoal fluted panel, stone-look top", "img": "media/web/tour-kitchen.webp", "imgMobile": "media/web/m/tour-kitchen.webp", "video": "media/tour-2-kitchen.mp4", "alt": "Kitchen with a charcoal fluted island" },
       { "short": "Pooja room", "frame": 215, "title": "The pooja room", "eyebrow": "Ground floor", "text": "An arched walnut niche between brass jali panels, lit softly from a hidden cove.", "panels": "Ivory fluted panels, walnut niche, brass jali", "img": "media/web/tour-pooja.webp", "imgMobile": "media/web/m/tour-pooja.webp", "video": "media/tour-3-pooja.mp4", "alt": "Pooja room with an arched walnut niche, diyas and a marigold garland" },
       { "short": "Bedroom", "at": 0.75, "title": "Upstairs, the bedroom", "eyebrow": "First floor", "text": "A floor-to-ceiling walnut headboard wall with slim brass reading lights. Quiet, warm, restful.", "panels": "Walnut fluted headboard wall, cove LED", "img": "media/web/tour-bedroom.webp", "imgMobile": "media/web/m/tour-bedroom.webp", "alt": "Master bedroom with a walnut fluted headboard wall" },
+      { "short": "Bedroom ceiling", "at": 0.80, "title": "Look up: the bedroom ceiling", "eyebrow": "Ceiling", "text": "A stepped false ceiling with a walnut fluted inset above the bed and a soft cove glow.", "panels": "Walnut fluted ceiling inset, cove LED, spotlights" },
       { "short": "Whole home", "at": 0.87, "title": "The whole home", "eyebrow": "Every room", "text": "One house, one material story, from the front door to the bedroom. Ours, installed dry in days.", "panels": "Book a free site visit to plan yours", "img": "media/web/tour-cutaway.webp", "imgMobile": "media/web/m/tour-cutaway.webp", "alt": "Cutaway view of the whole bungalow, room by room" }
     ]
   },

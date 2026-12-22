@@ -14,6 +14,7 @@ export function initBuild(api) {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const sec = $('#build'); if (!sec) return null;
   const pin = $('.bPin', sec), canvas = $('#bFilm'), glowsEl = $('#bGlows'), sign = $('#bSign');
+  const ceil = $('#bCeil');
   const kick = $('#bKick'), head = $('#bHead'), sub = $('#bSub'), steps = $('#bSteps'), modesEl = $('#bModes'), cue = $('.bCue', sec);
   const FR = (mobile && B.frames.mobile) || B.frames.desktop;
   const crop = FR.crop || { x0: 0, x1: 1 }; // mobile frames are a centred vertical crop of the wide frame
@@ -98,6 +99,15 @@ export function initBuild(api) {
     sign.classList.toggle('lit', p > B.signFrom + 0.01);
     const m = p > B.modesFrom; if (m !== modeOn) { modeOn = m; modesEl.classList.toggle('on', m); pin.classList.toggle('modes', m); if (!m && mode !== DEF) setMode(DEF); }
     pin.style.setProperty('--shade', (0.55 - smooth(0.0, 0.12, p) * 0.2).toFixed(3));
+    // look up: the camera tilts to the finished ceiling, holds, then comes back down to the room
+    if (ceil && B.ceiling) {
+      const C = B.ceiling;
+      if (p > C.load && !ceil.getAttribute('src')) ceil.src = (mobile && C.imgMobile) || C.img;
+      const up = smooth(C.in0, C.in1, p), down = smooth(C.out0, C.out1, p), o = up * (1 - down);
+      ceil.style.opacity = o.toFixed(3);
+      ceil.style.visibility = o > 0.001 ? 'visible' : 'hidden';
+      ceil.style.transform = `translate3d(0,${((1 - up) * -14 + down * -10).toFixed(2)}%,0) scale(${(1.12 - 0.12 * up + 0.04 * down).toFixed(4)})`;
+    }
   };
   ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: (st) => update(st.progress),
     onToggle: (st) => { film.visible = st.isActive; } });

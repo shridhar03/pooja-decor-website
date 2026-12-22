@@ -810,3 +810,10 @@ body.menuOpen{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.blinds{display:none}}
 .tile .cap{z-index:4}
 @media (max-width:560px){#tStops{gap:0!important;justify-content:flex-start;padding:0 72px 0 8px}#tStops button{min-width:28px;padding-left:6px;padding-right:6px}}
+
+/* ===== hero: look up at the ceiling ===== */
+.bCeil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;visibility:hidden;will-change:opacity,transform;pointer-events:none}
+#build{height:680vh}
+@media (max-width:768px){#build{height:600vh}}
+/* ===== tour: ceiling looks ===== */
+.wStill.wC{z-index:1}
